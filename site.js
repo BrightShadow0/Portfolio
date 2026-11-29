@@ -18,10 +18,10 @@ document.querySelectorAll('details.connect').forEach(function(d){
 document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){d.open=false;var s=d.querySelector('summary');if(s)s.focus()}})
 });
-document.querySelectorAll('.cp-copy').forEach(function(b){
+document.querySelectorAll('[data-copy]').forEach(function(b){
 b.addEventListener('click',function(){
 var t=b.getAttribute('data-copy')||'';
-function ok(){b.textContent='copied';b.classList.add('ok');setTimeout(function(){b.textContent='copy';b.classList.remove('ok')},1400)}
+function ok(){b.classList.add('copied');setTimeout(function(){b.classList.remove('copied')},1400)}
 try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ok)}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()}}catch(err){ok()}
 })
 })
