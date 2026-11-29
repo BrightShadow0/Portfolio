@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:image" content="https://brightshadow.xyz/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sheldon Menezes logo, a white outlined spade on black"><meta name="twitter:image" content="https://brightshadow.xyz/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="story.css?v=35">
+<link rel="stylesheet" href="story.css?v=36">
 <style>
 /* v31 light pass: no cursor orb; light lives on the surface - paper pool, tight halo, crack rim facing the pointer */
 .mark-orbit .g2{--s:1.55;filter:blur(26px)}
@@ -126,7 +126,6 @@ body.nav-away .scrollbar{opacity:1}
 <!-- 01 ABOUT -->
 <section class="chapter" id="about">
 <div class="chapter-grid">
-<div class="mark-slot" aria-hidden="true"></div>
 <p class="ch-label">01 / ABOUT</p>
 <div class="ch-body">
 <h2 class="rv">A student who learns by <em>building</em></h2>
@@ -389,7 +388,7 @@ if (markEl) {
  addEventListener('pointermove', function(e){ ptr = { x: e.clientX, y: e.clientY }; }, {passive:true});
  addEventListener('click', function(e){
  var r = markEl.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
- if (r.width > 0 && d <= r.width/2 * 1.1 && !body.classList.contains('mark-free')) body.classList.toggle('mark-white');
+ if (r.width > 0 && d <= r.width/2 * 1.1) body.classList.toggle('mark-white');
  });
 }
 
@@ -403,12 +402,14 @@ function pinUpdate(){
   var total = pin.offsetHeight - innerHeight;
   var p = forceP !== null ? forceP : ease(Math.min(1, Math.max(0, -r.top / total)));
 
-  /* mark: drifts + breathes during the pin; once the pin ends it leaves the
-     stage and travels with the scroll into the About chapter (markTravel) */
-  if (!body.classList.contains('mark-free')){
-    var drift = Math.sin(p * Math.PI) * -26;           /* slight rise mid-sequence */
-    markOrbit.style.transform = 'translate(0px,' + drift.toFixed(1) + 'px)';
-  }
+  /* mark: drifts + breathes during the pin, then melts away into the
+     background as the intro ends - no travel, no dock */
+  var drift = Math.sin(p * Math.PI) * -26;             /* slight rise mid-sequence */
+  var melt = ease((p - 0.78) / 0.22);                  /* dissolve over the last stretch */
+  var mScale = 1 + melt * 0.5;
+  markOrbit.style.transform = 'translate(0px,' + (drift - melt * 40).toFixed(1) + 'px) scale(' + mScale.toFixed(4) + ')';
+  markOrbit.style.opacity = (1 - melt).toFixed(3);
+  markOrbit.style.filter = melt > 0.001 ? 'blur(' + (melt * 14).toFixed(1) + 'px)' : '';
 
   /* beats: four caption beats across the pin; beat 0 staggers its name words */
   var windows = [[0.04,0.22],[0.30,0.48],[0.56,0.74],[0.80,0.93]];
@@ -437,41 +438,6 @@ function pinUpdate(){
     if (o <= 0.02) beatLanded[i] = false;
   }
   if (hint) hint.style.opacity = String(Math.max(0, 1 - p * 6));
-}
-
-/* ---- mark travel: after the pin ends, the mark leaves the stage and rides the
-   scroll from the center of the screen into its slot in the About chapter,
-   rescaling as it goes; docked, it scrolls away with the chapter ---- */
-var markHome = markOrbit ? markOrbit.parentNode : null;
-var markNext = markOrbit ? markOrbit.nextSibling : null;
-var slotEl = document.querySelector('#about .mark-slot');
-function markTravel(){
-  if (!markEl || !pin || !markHome || flatMode || reduce) return;
-  var pinEnd = pin.offsetTop + pin.offsetHeight - innerHeight;
-  if (scrollY <= pinEnd){
-    if (body.classList.contains('mark-free')){
-      body.classList.remove('mark-free', 'mark-docked');
-      markOrbit.style.left = ''; markOrbit.style.top = ''; markOrbit.style.transform = '';
-      markHome.insertBefore(markOrbit, markNext);
-    }
-    return;
-  }
-  if (!slotEl) return;
-  if (!body.classList.contains('mark-free')){
-    body.classList.add('mark-free');
-    body.appendChild(markOrbit);
-  }
-  var sr = slotEl.getBoundingClientRect();
-  if (sr.width === 0) return;
-  var t = Math.min(1, (scrollY - pinEnd) / (innerHeight * 0.8));
-  var e = ease(t);
-  var x = innerWidth/2 + ((sr.left + sr.width/2) - innerWidth/2) * e;
-  var y = (pinEnd + innerHeight/2) + ((sr.top + sr.height/2 + scrollY) - (pinEnd + innerHeight/2)) * e;
-  var s = 1 + ((sr.width / 185) - 1) * e;
-  body.classList.toggle('mark-docked', t >= 1);
-  markOrbit.style.left = x.toFixed(1) + 'px';
-  markOrbit.style.top = y.toFixed(1) + 'px';
-  markOrbit.style.transform = 'scale(' + s.toFixed(4) + ')';
 }
 
 /* ---- chapter reveals ---- */
@@ -589,7 +555,7 @@ if (/[#&]flat=1/.test(location.hash || '')) {
 var ticking = false;
 function frame(){
   ticking = false;
-  pinUpdate(); markTravel(); pipeUpdate(); tlUpdate(); dotsUpdate();
+  pinUpdate(); pipeUpdate(); tlUpdate(); dotsUpdate();
 }
 function request(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
 addEventListener('scroll', request, {passive:true});
