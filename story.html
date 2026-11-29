@@ -32,9 +32,6 @@ body.flat .mark-orbit::before{left:92.5px;top:92.5px}
 .pipe .brk-ripple{fill:none;stroke:#ff5d5d;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
 .tl-item.tl-lit:before{background:var(--accent);box-shadow:0 0 0 4px #000,0 0 14px color-mix(in srgb,var(--accent) 65%,transparent)}
 .dots a.on span{opacity:1}
-.scrollbar{position:fixed;top:0;left:0;right:0;height:2px;z-index:59;pointer-events:none;opacity:0;transition:opacity .6s .3s}
-.scrollbar i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,transparent),var(--accent));transform-origin:left;transform:scaleX(0)}
-body.nav-away .scrollbar{opacity:1}
 @media (prefers-reduced-motion:no-preference){
 .pipe g.node-wake{animation:nodePop .55s cubic-bezier(.22,1,.36,1) 1 both}
 @keyframes nodePop{0%{transform:scale(.8);filter:brightness(2.6)}60%{transform:scale(1.05)}100%{transform:scale(1);filter:brightness(1)}}
@@ -75,9 +72,6 @@ body.nav-away .scrollbar{opacity:1}
 <a href="terminal.html">Terminal</a>
 <a class="exit" href="index.html">Classic</a>
 </nav>
-
-<!-- scroll progress hairline -->
-<div class="scrollbar" aria-hidden="true"><i></i></div>
 
 <!-- chapter progress -->
 <div class="dots" aria-hidden="false">
@@ -537,7 +531,6 @@ function tlUpdate(){
 
 /* ---- progress dots ---- */
 var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
-var scrollbarFill = document.querySelector('.scrollbar i');
 var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'));
 var exitLink = document.querySelector('.dock a.exit');
 var exitMap = {about:'index.html', projects:'projects.html', research:'research.html', education:'education.html', contact:'index.html'};
@@ -550,11 +543,6 @@ function dotsUpdate(){
   if (exitLink && chapters[active]){
     var t = exitMap[chapters[active].id] || 'index.html';
     if (exitLink.getAttribute('href') !== t) exitLink.setAttribute('href', t);
-  }
-  /* scroll progress hairline under the top edge */
-  if (scrollbarFill){
-    var max = document.documentElement.scrollHeight - innerHeight;
-    scrollbarFill.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0).toFixed(4) + ')';
   }
 }
 
