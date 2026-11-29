@@ -172,12 +172,8 @@ body.nav-away .dots{opacity:1}
 @keyframes hintDrop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* the mark, settled into the background for the rest of the page */
-/* mark travel: after the intro the spade leaves the pin stage and rides the
-   scroll into its slot in the About chapter, then scrolls away with it */
-body.mark-free .mark-orbit{position:absolute;left:0;top:0;z-index:0;margin:0}
+/* the mark melts away into the background at the end of the intro pin; no slot */
 .mark-orbit .glow,.mark-orbit .gr{transition:opacity .8s}
-body.mark-docked .mark-orbit .glow,body.mark-docked .mark-orbit .gr{opacity:.5}
-.mark-slot{position:absolute;right:-1%;top:4%;width:min(300px,26vw);aspect-ratio:1;pointer-events:none}
 
 /* ===== chapters ===== */
 .chapter{
@@ -343,7 +339,6 @@ body.flat .finale{padding:160px 0}
   .dots{display:none}
   .facts li{grid-template-columns:1fr;gap:6px}
   .mark{width:104px;height:104px;font-size:1.6rem}
-  .mark-slot{right:-10%;top:1%;width:46vw}
   .classic-nav .nav-inner{height:auto;min-height:52px;flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:6px 10px 8px}
   .classic-nav .nav-links{justify-content:center;gap:2px 4px}
   .classic-nav a{font-size:.72rem;padding:.3rem .45rem}
