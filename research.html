@@ -25,12 +25,15 @@
 <li><strong>Contributions:</strong> a failure taxonomy designed for security issues in multi-agent code generation, an attribution method that scores each hand-off for its likelihood of causing a given issue, and an evaluation protocol with metrics for comparing against existing approaches.</li>
 <li><strong>Status:</strong> a full-scale, multi-model evaluation is ongoing. The draft reports preliminary results from a small pilot study alongside the full framework description.</li></ul></div>
 <figure class="pipe-c reveal"><svg viewBox="0 0 640 150" role="img" aria-label="Pipeline diagram: planner, coder and reviewer in sequence, with a marked failure hop between coder and reviewer">
-<line x1="110" y1="75" x2="530" y2="75" style="stroke:var(--ink-faint)" stroke-width="1" opacity=".45"/>
-<g style="fill:none;stroke:var(--hairline)" stroke-width="1"><rect x="60" y="50" width="100" height="50" rx="10"/><rect x="270" y="50" width="100" height="50" rx="10"/><rect x="480" y="50" width="100" height="50" rx="10"/></g>
-<g style="fill:var(--ink);font-family:var(--mono)" font-size="12" text-anchor="middle"><text x="110" y="79">Planner</text><text x="320" y="79">Coder</text><text x="530" y="79">Reviewer</text></g>
+<defs><filter id="pglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+<g style="stroke:var(--ink-faint)" stroke-width="1" opacity=".45"><line x1="160" y1="75" x2="270" y2="75"/><line x1="370" y1="75" x2="405" y2="75"/><line x1="445" y1="75" x2="480" y2="75"/></g>
 <circle class="packet" r="5" style="fill:var(--accent)"/>
-<g class="brk-x" style="stroke:var(--accent)" stroke-width="2" stroke-linecap="round"><line x1="392" y1="67" x2="408" y2="83"/><line x1="408" y1="67" x2="392" y2="83"/></g>
-<text x="400" y="118" text-anchor="middle" font-size="11" style="fill:var(--ink-faint);font-family:var(--mono)">the failure hop</text>
+<g style="fill:var(--accent)" opacity=".14" filter="url(#pglow)"><rect x="60" y="50" width="100" height="50" rx="10"/><rect x="270" y="50" width="100" height="50" rx="10"/><rect x="480" y="50" width="100" height="50" rx="10"/></g>
+<g style="fill:#0a0a0a;stroke:#22d3ee55" stroke-width="1"><rect x="60" y="50" width="100" height="50" rx="10"/><rect x="270" y="50" width="100" height="50" rx="10"/><rect x="480" y="50" width="100" height="50" rx="10"/></g>
+<g style="fill:var(--ink);font-family:var(--mono)" font-size="12" text-anchor="middle"><text x="110" y="72">Planner</text><text x="320" y="72">Coder</text><text x="530" y="72">Reviewer</text></g>
+<g style="fill:var(--ink-faint);font-family:var(--mono)" font-size="8" letter-spacing="2" text-anchor="middle"><text x="110" y="88">AGENT 01</text><text x="320" y="88">AGENT 02</text><text x="530" y="88">AGENT 03</text></g>
+<g class="brk-x"><circle cx="425" cy="75" r="18" style="fill:var(--accent)" opacity=".28" filter="url(#pglow)"/><g style="stroke:var(--accent)" stroke-width="2" stroke-linecap="round"><line x1="417" y1="67" x2="433" y2="83"/><line x1="433" y1="67" x2="417" y2="83"/></g></g>
+<text x="425" y="118" text-anchor="middle" font-size="11" style="fill:var(--ink-faint);font-family:var(--mono)">the failure hop</text>
 </svg>
 <figcaption class="cap">A flaw introduced at one hand-off travels forward silently. HOSA logs every transition so the break can be traced back to its origin.</figcaption></figure></section>
 <section><h2 class="label reveal">The draft</h2>
