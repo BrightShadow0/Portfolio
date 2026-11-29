@@ -262,7 +262,6 @@ function tlUpdate(){
 
 /* ---- progress dots ---- */
 var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
-var scrollbarFill = document.querySelector('.scrollbar i');
 var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'));
 var exitLink = document.querySelector('.dock a.exit');
 var exitMap = {about:'index.html', projects:'projects.html', research:'research.html', education:'education.html', contact:'index.html'};
@@ -275,11 +274,6 @@ function dotsUpdate(){
   if (exitLink && chapters[active]){
     var t = exitMap[chapters[active].id] || 'index.html';
     if (exitLink.getAttribute('href') !== t) exitLink.setAttribute('href', t);
-  }
-  /* scroll progress hairline under the top edge */
-  if (scrollbarFill){
-    var max = document.documentElement.scrollHeight - innerHeight;
-    scrollbarFill.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0).toFixed(4) + ')';
   }
 }
 
