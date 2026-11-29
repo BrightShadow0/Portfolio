@@ -30,13 +30,11 @@ body{
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,92vw);margin-inline:auto}
 
-/* backdrop: faint grid + cyan bloom, same language as the classic view */
+/* backdrop: cyan bloom only, no grid */
 body:before{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(60% 45% at 50% -8%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),
-    linear-gradient(#ffffff08 1px,transparent 1px) 0 0/72px 72px,
-    linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/72px 72px;
+    radial-gradient(60% 45% at 50% -8%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%);
   -webkit-mask-image:radial-gradient(80% 60% at 50% 0,#000 20%,transparent 80%);
   mask-image:radial-gradient(80% 60% at 50% 0,#000 20%,transparent 80%);
 }
@@ -60,14 +58,35 @@ body.spot-on .spot{opacity:1}
 }
 .classic-nav .nav-inner{
   width:min(1120px,92vw);margin-inline:auto;height:56px;
-  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
+.classic-nav .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.classic-nav .wordmark{display:inline-flex;align-items:center;color:var(--ink)}
+.classic-nav .wordmark:hover{color:var(--accent);background:none}
+.classic-nav a.gh-ico{display:inline-flex;align-items:center}
+.classic-nav a.gh-ico:hover{color:var(--accent)}
+/* Connect popover (shared markup with classic pages) */
+.connect{position:relative}
+.connect>summary{list-style:none;user-select:none;-webkit-user-select:none;font-size:.8rem;font-weight:500;color:var(--accent);border:1px solid var(--pill-border);border-radius:999px;padding:.35rem .8rem;cursor:pointer;white-space:nowrap;transition:border-color .2s,box-shadow .2s}
+.connect>summary::-webkit-details-marker{display:none}
+.connect>summary:hover,.connect[open]>summary{border-color:var(--accent);box-shadow:0 0 0 3px #22d3ee22}
+.connect-pop{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;background:#0a0a0a;border:1px solid var(--hairline);border-radius:12px;padding:6px;box-shadow:0 18px 60px #000c;z-index:130;display:flex;flex-direction:column}
+.cp-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;color:var(--ink);font-size:.9rem;text-decoration:none;text-align:left}
+.cp-item:hover{background:#ffffff0a;color:var(--ink)}
+.cp-sub{color:var(--ink-faint);font-size:.72rem;font-family:var(--mono,ui-monospace,monospace)}
+.cp-row{display:flex;align-items:center;gap:4px}
+.cp-row .grow{flex:1;min-width:0}
 .classic-nav a{
   font-size:.8rem;color:var(--ink-dim);padding:.35rem .7rem;border-radius:8px;
   transition:color .2s,background .2s;
 }
 .classic-nav a:hover{color:var(--ink);background:#ffffff0d}
 body.nav-away .classic-nav{transform:translateY(110%);opacity:0;pointer-events:none}
+
+/* story mode: no visible scrollbar - the progress hairline and chapter dots carry position */
+html{scrollbar-width:none}
+body{scrollbar-width:none}
+::-webkit-scrollbar{width:0;height:0;display:none}
 
 /* ---- the settled nav: dock pill, sits in its position ---- */
 .dock{
@@ -104,12 +123,7 @@ body.nav-away .dots{opacity:1}
 }
 .dots a:hover{background:#ffffff70}
 .dots a.on{background:var(--accent);transform:scale(1.35);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 70%,transparent)}
-.dots a span{
-  position:absolute;right:16px;top:50%;transform:translateY(-50%);
-  font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--ink-faint);
-  opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;
-}
-.dots a:hover span{opacity:1}
+.dots a span{display:none}
 
 /* ===== intro pin: the bright mark plays out, then settles into the background ===== */
 .pin{height:440vh;position:relative;z-index:1}
@@ -154,9 +168,12 @@ body.nav-away .dots{opacity:1}
 @keyframes hintDrop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* the mark, settled into the background for the rest of the page */
-.watermark{position:fixed;right:-8vmin;bottom:-10vmin;z-index:-1;pointer-events:none;width:44vmin;height:44vmin;opacity:0;transition:opacity 1s}
-.watermark svg{display:block;width:100%;height:100%}
-body.mark-settled .watermark{opacity:.07}
+/* mark travel: after the intro the spade leaves the pin stage and rides the
+   scroll into its slot in the About chapter, then scrolls away with it */
+body.mark-free .mark-orbit{position:absolute;left:0;top:0;z-index:0;margin:0}
+.mark-orbit .glow,.mark-orbit .gr{transition:opacity .8s}
+body.mark-docked .mark-orbit .glow,body.mark-docked .mark-orbit .gr{opacity:.5}
+.mark-slot{position:absolute;right:-1%;top:4%;width:min(300px,26vw);aspect-ratio:1;pointer-events:none}
 
 /* ===== chapters ===== */
 .chapter{
@@ -165,6 +182,7 @@ body.mark-settled .watermark{opacity:.07}
   border-top:1px solid transparent;
 }
 .chapter-grid{
+  position:relative;
   width:min(1120px,92vw);margin-inline:auto;
   display:grid;grid-template-columns:220px 1fr;gap:56px;
 }
@@ -267,6 +285,10 @@ body.mark-settled .watermark{opacity:.07}
 .tl-item .role{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:.35rem 0 .55rem}
 .tl-item p{color:var(--ink-dim);font-size:.94rem;line-height:1.65;max-width:40em}
 
+/* copy-email affordance (shared with classic Connect popover) */
+.mail-row{display:inline-flex;align-items:center;gap:10px}
+.cp-copy{font:600 .66rem/1 var(--mono,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);background:none;border:1px solid var(--pill-border);border-radius:999px;padding:.55rem .8rem;cursor:pointer;flex:none;transition:color .2s,border-color .2s}
+.cp-copy:hover,.cp-copy.ok{color:var(--accent);border-color:var(--accent)}
 /* contact finale */
 .finale{text-align:center;padding:22vh 0 20vh}
 .finale h2{font-size:clamp(2.4rem,6.5vw,5rem);font-weight:700;letter-spacing:-.05em;line-height:1.05}
@@ -306,6 +328,10 @@ body.flat .finale{padding:160px 0}
 
 /* small screens */
 @media (width<=860px){
+  .chapter{padding:11vh 0 8vh}
+  .dock{gap:0;padding:4px}
+  .dock a{font-size:.7rem;padding:.3rem .5rem}
+  .dock .mark-mini{width:22px;height:22px}
   .chapter-grid{grid-template-columns:1fr;gap:20px}
   .ch-label{position:static;margin-bottom:.6rem}
   .cards{grid-template-columns:1fr}
@@ -313,6 +339,11 @@ body.flat .finale{padding:160px 0}
   .dots{display:none}
   .facts li{grid-template-columns:1fr;gap:6px}
   .mark{width:104px;height:104px;font-size:1.6rem}
+  .mark-slot{right:-10%;top:1%;width:46vw}
+  .classic-nav .nav-inner{height:auto;min-height:52px;flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:6px 10px 8px}
+  .classic-nav .nav-links{justify-content:center;gap:2px 4px}
+  .classic-nav a{font-size:.72rem;padding:.3rem .45rem}
+  .connect>summary{font-size:.72rem;padding:.3rem .6rem}
 }
 
 /* reduced motion: everything static and visible */
@@ -332,7 +363,6 @@ body.flat .finale{padding:160px 0}
   .tline:before{transform:none}
   .pipe .brk{opacity:1}
   .pipe .brk-dot{opacity:1;animation:none}
-  .watermark{display:none}
 }
 
 
@@ -359,6 +389,11 @@ body.mark-white .mark::before,body.mark-white .mark::after{--rim:conic-gradient(
 .spot{display:none}
 
 
+@media (pointer:coarse),(max-width:700px){
+  .classic-nav .connect>summary{padding:.5rem .9rem}
+  .classic-nav .connect{position:static}
+  .classic-nav .connect-pop{position:fixed;left:14px;right:14px;top:64px;min-width:0}
+}
 /* narrow phones: keep the whole top nav on screen */
 @media (width<=560px){
   .classic-nav .nav-inner{width:100%;padding-inline:10px;justify-content:space-between;gap:0}
