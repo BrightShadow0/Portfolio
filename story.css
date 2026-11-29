@@ -286,7 +286,7 @@ body.nav-away .dots{opacity:1}
 .tl-item p{color:var(--ink-dim);font-size:.94rem;line-height:1.65;max-width:40em}
 
 /* copy-email affordance (shared with classic Connect popover) */
-.mail-row{display:inline-flex;align-items:center;gap:10px}
+.mail-row{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
 /* contact finale */
 .finale{text-align:center;padding:22vh 0 20vh}
 .finale h2{font-size:clamp(2.4rem,6.5vw,5rem);font-weight:700;letter-spacing:-.05em;line-height:1.05}
