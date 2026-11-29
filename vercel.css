@@ -132,7 +132,7 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 ::view-transition-new(root){animation:vtIn .3s cubic-bezier(.22,1,.36,1) both}
 @keyframes vtOut{to{opacity:0}}
 @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
-.term-toggle{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--ink-dim);text-decoration:none;white-space:nowrap;margin-left:12px;transition:color .15s}
+.term-toggle{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--ink-dim);text-decoration:none;white-space:nowrap;margin-left:12px;margin-right:auto;transition:color .15s}
 .term-toggle:hover{color:var(--accent)}
 /* 11. command palette */
 .pk-hint{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--ink-faint);border:1px solid var(--pill-border);border-radius:6px;padding:.2rem .45rem;background:none;cursor:pointer;transition:color .2s,border-color .2s}
