@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101311">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Sheldon Menezes. Computer engineering student and developer in Mumbai. Projects and security research.">
 <title>Sheldon Menezes | Developer</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sheldon Menezes"><meta property="og:title" content="Sheldon Menezes | Developer"><meta property="og:description" content="Sheldon Menezes. Computer engineering student and developer in Mumbai. Projects and security research."><meta property="og:url" content="https://brightshadow.xyz/story.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sheldon Menezes | Developer"><meta name="twitter:description" content="Sheldon Menezes. Computer engineering student and developer in Mumbai. Projects and security research.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:image" content="https://brightshadow.xyz/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sheldon Menezes logo, a white outlined spade on black"><meta name="twitter:image" content="https://brightshadow.xyz/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="story.css?v=29">
+<link rel="stylesheet" href="story.css?v=35">
 <style>
 /* v31 light pass: no cursor orb; light lives on the surface - paper pool, tight halo, crack rim facing the pointer */
 .mark-orbit .g2{--s:1.55;filter:blur(26px)}
@@ -21,12 +21,11 @@
  background:radial-gradient(circle,rgb(255 255 255 / .055) 0,rgb(255 255 255 / .03) 32%,transparent 58%);
  opacity:calc(.45 + var(--lvl,.34) * .55)}
 body.flat .mark-orbit::before{left:92.5px;top:92.5px}
-.pin-stage{background:linear-gradient(#ffffff05 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,#ffffff05 1px,transparent 1px) 0 0/54px 54px}
 .mark::before,.mark::after{--lit:conic-gradient(from calc(var(--ang,0) * 1deg - 62deg),transparent 0deg,transparent 8deg,rgba(0,0,0,.55) 14deg,#000 30deg,#000 92deg,rgba(0,0,0,.55) 108deg,transparent 114deg,transparent 122deg)}
 .mark-orbit{--lit-w:conic-gradient(from calc(var(--ang,0) * 1deg - 62deg),transparent 0deg,transparent 8deg,rgba(0,0,0,.55) 14deg,#000 30deg,#000 92deg,rgba(0,0,0,.55) 108deg,transparent 114deg,transparent 122deg)}
 @media (prefers-reduced-motion:reduce){.mark-orbit::before{left:92.5px;top:92.5px}}
 
-/* v33 story-animation pass: staggered name beat, flying-home spade, waking pipeline nodes,
+/* v33 story-animation pass: staggered name beat, spade embeds into the background, waking pipeline nodes,
    igniting timeline dots, two-stage chapter titles, always-on chapter label + progress hairline */
 .beat .wd{display:inline-block;will-change:opacity,transform,filter}
 .pipe g{transform-box:fill-box;transform-origin:center}
@@ -49,18 +48,18 @@ body.nav-away .scrollbar{opacity:1}
 </head>
 <body>
 
-<div class="watermark" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 14 C106 32 180 78 180 114 C180 150 140 172 110 150 C109 166 111 177 119 185 L100 185 L81 185 C89 177 91 166 90 150 C60 172 20 150 20 114 C20 78 94 32 100 14 Z" transform="translate(100 101) scale(.82) translate(-100 -101)" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div>
-
 <!-- classic nav: visible on arrival, flows down out of sight as the story starts -->
 <nav class="classic-nav" aria-label="Site">
 <div class="nav-inner">
+<a class="wordmark" href="index.html" aria-label="Home"><svg viewBox="0 0 200 200" width="18" height="18" aria-hidden="true" focusable="false"><path d="M100 14 C106 32 180 78 180 114 C180 150 140 172 110 150 C109 166 111 177 119 185 L100 185 L81 185 C89 177 91 166 90 150 C60 172 20 150 20 114 C20 78 94 32 100 14 Z" transform="translate(100 101) scale(.82) translate(-100 -101)" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg></a>
+<div class="nav-links">
 <a href="index.html">About</a>
 <a href="projects.html">Projects</a>
 <a href="research.html">Research</a>
 <a href="education.html">Education</a>
-<a href="https://github.com/BrightShadow0">GitHub</a>
-<a href="mailto:turingtestdummy1@gmail.com">Email</a>
-<a href="https://www.linkedin.com/in/sheldon-menezes/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a class="gh-ico" href="https://github.com/BrightShadow0" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+<details class="connect"><summary aria-label="Connect: LinkedIn and email">Connect</summary><span class="connect-pop"><a class="cp-item" href="https://www.linkedin.com/in/sheldon-menezes/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="cp-sub">in/sheldon-menezes</span></a><span class="cp-row"><a class="cp-item grow" href="mailto:turingtestdummy1@gmail.com">Email<span class="cp-sub">turingtestdummy1@gmail.com</span></a><button class="cp-copy" type="button" data-copy="turingtestdummy1@gmail.com" aria-label="Copy email address">copy</button></span></span></details>
+</div>
 </div>
 </nav>
 
@@ -127,6 +126,7 @@ body.nav-away .scrollbar{opacity:1}
 <!-- 01 ABOUT -->
 <section class="chapter" id="about">
 <div class="chapter-grid">
+<div class="mark-slot" aria-hidden="true"></div>
 <p class="ch-label">01 / ABOUT</p>
 <div class="ch-body">
 <h2 class="rv">A student who learns by <em>building</em></h2>
@@ -255,7 +255,7 @@ body.nav-away .scrollbar{opacity:1}
 <div class="wrap">
 <h2 class="rv">Have something to <em>build</em>?</h2>
 <p class="rv" style="--d:.1s">A project, an idea, or just a conversation.</p>
-<a class="mail-cta rv" style="--d:.2s" href="mailto:turingtestdummy1@gmail.com">turingtestdummy1@gmail.com</a>
+<span class="mail-row rv" style="--d:.2s"><a class="mail-cta" href="mailto:turingtestdummy1@gmail.com">turingtestdummy1@gmail.com</a><button class="cp-copy" type="button" data-copy="turingtestdummy1@gmail.com" aria-label="Copy email address">copy</button></span>
 <a class="mail-cta rv" style="--d:.3s;margin-top:14px" href="https://www.linkedin.com/in/sheldon-menezes/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </div>
 </section>
@@ -285,6 +285,14 @@ body.nav-away .scrollbar{opacity:1}
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var coarse = window.matchMedia('(pointer: coarse)').matches;
 var body = document.body;
+
+/* keep the reader's place across refreshes: save on leave, restore on entry */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+try {
+  var savedY = parseInt(sessionStorage.getItem('storyY') || '0', 10);
+  if (savedY > 0 && !location.hash) window.scrollTo(0, savedY);
+  addEventListener('beforeunload', function(){ sessionStorage.setItem('storyY', String(window.scrollY || window.pageYOffset || 0)); });
+} catch (e) {}
 
 /* debug/screenshot hooks: #p=0.42 forces pin progress; #all=1 reveals everything */
 var forceP = null, pm = /[#&]p=([\d.]+)/.exec(location.hash || '');
@@ -352,7 +360,7 @@ if (markEl && !markOrbit.querySelector('.gr')) {
 }
 function lightTick(t){
  requestAnimationFrame(lightTick);
- if (!markEl || !pin || pin.getBoundingClientRect().bottom < 0) return;
+ if (!markEl || !pin) return;
  var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
  var follow = false, n = 0;
  if (ptr && !coarse && !flatMode) {
@@ -374,7 +382,7 @@ if (markEl) {
  addEventListener('pointermove', function(e){ ptr = { x: e.clientX, y: e.clientY }; }, {passive:true});
  addEventListener('click', function(e){
  var r = markEl.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
- if (r.width > 0 && d <= r.width/2 * 1.1 && parseFloat(markOrbit.style.opacity || '1') > 0.5) body.classList.toggle('mark-white');
+ if (r.width > 0 && d <= r.width/2 * 1.1 && !body.classList.contains('mark-free')) body.classList.toggle('mark-white');
  });
 }
 
@@ -388,15 +396,12 @@ function pinUpdate(){
   var total = pin.offsetHeight - innerHeight;
   var p = forceP !== null ? forceP : ease(Math.min(1, Math.max(0, -r.top / total)));
 
-  /* mark: drifts + breathes, then flies home to the watermark corner */
-  var drift = Math.sin(p * Math.PI) * -26;             /* slight rise mid-sequence */
-  var settle = ease(Math.min(1, Math.max(0, (p - 0.86) / 0.14))); /* final settle */
-  var vmin = Math.min(innerWidth, innerHeight) / 100;
-  var homeX = innerWidth * 0.5 - 14 * vmin;            /* watermark centre, from stage centre */
-  var homeY = innerHeight * 0.5 - 12 * vmin;
-  var scale = 1 - settle * 0.5;
-  markOrbit.style.transform = 'translate(' + (settle * homeX).toFixed(1) + 'px,' + (drift + settle * homeY).toFixed(1) + 'px) scale(' + scale.toFixed(4) + ')';
-  markOrbit.style.opacity = String(1 - ease(Math.min(1, Math.max(0, (settle - 0.55) / 0.45))));
+  /* mark: drifts + breathes during the pin; once the pin ends it leaves the
+     stage and travels with the scroll into the About chapter (markTravel) */
+  if (!body.classList.contains('mark-free')){
+    var drift = Math.sin(p * Math.PI) * -26;           /* slight rise mid-sequence */
+    markOrbit.style.transform = 'translate(0px,' + drift.toFixed(1) + 'px)';
+  }
 
   /* beats: four caption beats across the pin; beat 0 staggers its name words */
   var windows = [[0.04,0.22],[0.30,0.48],[0.56,0.74],[0.80,0.93]];
@@ -425,9 +430,41 @@ function pinUpdate(){
     if (o <= 0.02) beatLanded[i] = false;
   }
   if (hint) hint.style.opacity = String(Math.max(0, 1 - p * 6));
+}
 
-  /* mark settles into the background watermark */
-  body.classList.toggle('mark-settled', forceP !== null ? p > 0.985 : (p > 0.985 || r.bottom < 0));
+/* ---- mark travel: after the pin ends, the mark leaves the stage and rides the
+   scroll from the center of the screen into its slot in the About chapter,
+   rescaling as it goes; docked, it scrolls away with the chapter ---- */
+var markHome = markOrbit ? markOrbit.parentNode : null;
+var markNext = markOrbit ? markOrbit.nextSibling : null;
+var slotEl = document.querySelector('#about .mark-slot');
+function markTravel(){
+  if (!markEl || !pin || !markHome || flatMode || reduce) return;
+  var pinEnd = pin.offsetTop + pin.offsetHeight - innerHeight;
+  if (scrollY <= pinEnd){
+    if (body.classList.contains('mark-free')){
+      body.classList.remove('mark-free', 'mark-docked');
+      markOrbit.style.left = ''; markOrbit.style.top = ''; markOrbit.style.transform = '';
+      markHome.insertBefore(markOrbit, markNext);
+    }
+    return;
+  }
+  if (!slotEl) return;
+  if (!body.classList.contains('mark-free')){
+    body.classList.add('mark-free');
+    body.appendChild(markOrbit);
+  }
+  var sr = slotEl.getBoundingClientRect();
+  if (sr.width === 0) return;
+  var t = Math.min(1, (scrollY - pinEnd) / (innerHeight * 0.8));
+  var e = ease(t);
+  var x = innerWidth/2 + ((sr.left + sr.width/2) - innerWidth/2) * e;
+  var y = (pinEnd + innerHeight/2) + ((sr.top + sr.height/2 + scrollY) - (pinEnd + innerHeight/2)) * e;
+  var s = 1 + ((sr.width / 185) - 1) * e;
+  body.classList.toggle('mark-docked', t >= 1);
+  markOrbit.style.left = x.toFixed(1) + 'px';
+  markOrbit.style.top = y.toFixed(1) + 'px';
+  markOrbit.style.transform = 'scale(' + s.toFixed(4) + ')';
 }
 
 /* ---- chapter reveals ---- */
@@ -506,11 +543,18 @@ function tlUpdate(){
 var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
 var scrollbarFill = document.querySelector('.scrollbar i');
 var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'));
+var exitLink = document.querySelector('.dock a.exit');
+var exitMap = {about:'index.html', projects:'projects.html', research:'research.html', education:'education.html', contact:'index.html'};
 function dotsUpdate(){
   var mid = scrollY + innerHeight*0.4;
   var active = -1;
   chapters.forEach(function(ch, i){ if (ch.offsetTop <= mid) active = i; });
   dots.forEach(function(d, i){ d.classList.toggle('on', i === active); });
+  /* Classic exit lands on the classic page matching the active chapter */
+  if (exitLink && chapters[active]){
+    var t = exitMap[chapters[active].id] || 'index.html';
+    if (exitLink.getAttribute('href') !== t) exitLink.setAttribute('href', t);
+  }
   /* scroll progress hairline under the top edge */
   if (scrollbarFill){
     var max = document.documentElement.scrollHeight - innerHeight;
@@ -519,6 +563,8 @@ function dotsUpdate(){
 }
 
 /* ---- master rAF loop ---- */
+var sym = /[#&]sy=(\d+)/.exec(location.hash || '');
+if (sym) { var syN = parseInt(sym[1], 10); var syGo = function(){ document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, syN); request(); body.setAttribute('data-sy', String(window.scrollY || window.pageYOffset)); }; setTimeout(syGo, 80); setTimeout(syGo, 600); setTimeout(syGo, 1500); }
 if (forceP !== null) navSwap();
 if (/[#&]all=1/.test(location.hash || '')) {
   document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('vin'); });
@@ -526,7 +572,7 @@ if (/[#&]all=1/.test(location.hash || '')) {
   var tq = document.querySelector('.tline'); if (tq) tq.style.setProperty('--tl', '1');
 }
 if (/[#&]flat=1/.test(location.hash || '')) {
-  body.classList.add('flat', 'nav-away', 'mark-settled');
+  body.classList.add('flat', 'nav-away');
   document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('vin'); });
   var pf = document.querySelector('.pipe'); if (pf) pf.classList.add('break-shown');
   wires.forEach(function(w){ w.style.strokeDashoffset = '0'; });
@@ -536,7 +582,7 @@ if (/[#&]flat=1/.test(location.hash || '')) {
 var ticking = false;
 function frame(){
   ticking = false;
-  pinUpdate(); pipeUpdate(); tlUpdate(); dotsUpdate();
+  pinUpdate(); markTravel(); pipeUpdate(); tlUpdate(); dotsUpdate();
 }
 function request(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
 addEventListener('scroll', request, {passive:true});
@@ -548,6 +594,10 @@ if (!navAway) { if (reduce || flatMode) navSwap(); else setTimeout(navSwap, 550)
    spade light runs on its own rAF - the engine sleeps between scroll events */
 })();
 
+</script>
+<script>
+/* copy-email feedback (shared with the classic Connect popover) */
+(function(){document.querySelectorAll('.cp-copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy')||'';function ok(){b.textContent='copied';b.classList.add('ok');setTimeout(function(){b.textContent='copy';b.classList.remove('ok')},1400)}try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ok)}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()}}catch(err){ok()}})})})();
 </script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
