@@ -48,6 +48,7 @@ var items=[
 {t:'Education',k:'page',u:'education.html'},
 {t:'Coursework',k:'page',u:'course-projects.html'},
 {t:'Story mode',k:'page',u:'story.html'},
+{t:'Terminal mode',k:'page',u:'terminal.html'},
 {t:'Copy email',k:'action'},
 {t:'LinkedIn',k:'link',u:'https://www.linkedin.com/in/sheldon-menezes/'},
 {t:'GitHub',k:'link',u:'https://github.com/BrightShadow0'}];
@@ -80,30 +81,6 @@ else if(e.key==='Enter'&&vis[sel]){activate(vis[sel],list.children[sel])}});
 inp.addEventListener('input',function(){sel=0;render()});
 wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
 document.querySelectorAll('.pk-hint').forEach(function(b){b.addEventListener('click',open)})})();
-
-/* 12. terminal */
-(function(){var term=document.getElementById('term');if(!term)return;
-var body=term.querySelector('.term-body'),inp=term.querySelector('.term-in');
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function scrollEnd(){body.scrollTop=body.scrollHeight}
-function line(txt){var d=document.createElement('div');d.className='t-out';body.appendChild(d);
-if(reduce){d.textContent=txt;scrollEnd();return}
-var i=0;(function tick(){d.textContent=txt.slice(0,++i);scrollEnd();if(i<txt.length)setTimeout(tick,10)})()}
-function echo(cmd){var d=document.createElement('div');d.className='t-cmd';d.textContent='$ '+cmd;body.appendChild(d);scrollEnd()}
-function go(u){setTimeout(function(){location.href=u},900)}
-var CMDS={
-help:function(){line('whoami  projects  research  education  contact  story  clear')},
-whoami:function(){line('Sheldon Menezes - computer engineering student in Mumbai. Builds web apps; researches how security failures travel through multi-agent LLM pipelines.')},
-projects:function(){line('LifeFlow, WINDLAB, Prompt Injection Playground and more. Opening projects...');go('projects.html')},
-research:function(){line('Locating the Break (ICDEC 2026): failure attribution in multi-agent LLM pipelines. Opening research...');go('research.html')},
-education:function(){line('MBA Tech Computer Engineering, SVKM\'s NMIMS MPSTME. Opening education...');go('education.html')},
-contact:function(){line('turingtestdummy1@gmail.com - copied to clipboard.');try{if(navigator.clipboard)navigator.clipboard.writeText('turingtestdummy1@gmail.com')}catch(e){}},
-story:function(){line('Opening story mode...');go('story.html')}};
-function run(raw){var c=raw.trim().toLowerCase();if(!c)return;echo(raw);
-if(c==='clear'){body.innerHTML='';return}
-if(CMDS[c])CMDS[c]();else line('command not found: '+c+' - try "help"')}
-inp.addEventListener('keydown',function(e){if(e.key==='Enter'){run(inp.value);inp.value=''}e.stopPropagation()});
-term.addEventListener('click',function(){inp.focus()})})();
 
 /* 14. github activity (public API, hourly cache, silent on failure) */
 (function(){var box=document.getElementById('gh-list');if(!box)return;var sec=document.getElementById('gh');
