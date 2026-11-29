@@ -29,10 +29,6 @@ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.w
 })();
 
 /* ===== interaction batch: items 2,5,11,12,13,14,15 ===== */
-/* 2. progress hairline */
-(function(){var bar=document.createElement('div');bar.className='ph-line';bar.setAttribute('aria-hidden','true');var fill=document.createElement('i');bar.appendChild(fill);document.body.appendChild(bar);
-function up(){var max=document.documentElement.scrollHeight-innerHeight;fill.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'}
-addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})();
 
 /* 5. card-contained hover glow */
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
