@@ -132,6 +132,8 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 ::view-transition-new(root){animation:vtIn .3s cubic-bezier(.22,1,.36,1) both}
 @keyframes vtOut{to{opacity:0}}
 @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+.term-toggle{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--ink-dim);text-decoration:none;white-space:nowrap;margin-left:12px;transition:color .15s}
+.term-toggle:hover{color:var(--accent)}
 /* 11. command palette */
 .pk-hint{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--ink-faint);border:1px solid var(--pill-border);border-radius:6px;padding:.2rem .45rem;background:none;cursor:pointer;transition:color .2s,border-color .2s}
 .pk-hint:hover{color:var(--accent);border-color:var(--accent)}
@@ -148,17 +150,6 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .pk-list li.sel{background:#22d3ee14;color:var(--ink)}
 .pk-list li.sel .pk-kind{color:var(--accent)}
 .pk-list li.pk-none{cursor:default;justify-content:center;color:var(--ink-faint)}
-/* 12. terminal */
-.term{border:1px solid var(--hairline);border-radius:12px;background:#050807;overflow:hidden;font-family:var(--mono);cursor:text}
-.term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hairline);background:#0a0a0a}
-.term-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff1f}
-.term-bar span{margin-left:6px;font-size:.66rem;letter-spacing:.08em;color:var(--ink-faint)}
-.term-body{padding:14px 14px 4px;max-height:280px;overflow-y:auto;font-size:.8rem;line-height:1.65}
-.term-body .t-cmd{color:#fafafa}
-.term-body .t-out{color:#8a8a93;white-space:pre-wrap}
-.term-row{display:flex;align-items:center;gap:8px;padding:6px 14px 14px}
-.term-ps{color:var(--accent);font-size:.8rem}
-.term-in{flex:1;background:none;border:none;outline:none;color:#fafafa;font-family:var(--mono);font-size:.8rem;caret-color:var(--accent)}
 /* 14. github activity */
 .gh-item{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;margin-top:10px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
 .gh-item:hover{border-color:var(--pill-border);transform:translateY(-2px)}
