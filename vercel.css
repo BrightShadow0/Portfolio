@@ -159,11 +159,6 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .term-row{display:flex;align-items:center;gap:8px;padding:6px 14px 14px}
 .term-ps{color:var(--accent);font-size:.8rem}
 .term-in{flex:1;background:none;border:none;outline:none;color:#fafafa;font-family:var(--mono);font-size:.8rem;caret-color:var(--accent)}
-/* 13. now strip */
-.now-line{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--ink-dim);margin-top:2px}
-.now-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:nowPulse 2.6s ease-in-out infinite}
-@keyframes nowPulse{50%{opacity:.45}}
-.now-sep{color:var(--ink-faint)}
 /* 14. github activity */
 .gh-item{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;margin-top:10px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
 .gh-item:hover{border-color:var(--pill-border);transform:translateY(-2px)}
@@ -184,10 +179,6 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 @media (prefers-reduced-motion:reduce){
 .pk-wrap,.pk{transition:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
-.now-dot{animation:none}
 .pipe-c .packet,.pipe-c .brk-x{animation:none}
 .wordmark svg{transition:none}
 }
-/* now-line mobile: keep time on one line, drop the focus text on small screens */
-#now-time{white-space:nowrap}
-@media (width<=640px){.now-what{display:none}}
