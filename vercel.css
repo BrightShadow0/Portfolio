@@ -100,3 +100,93 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .cp-mail,.mail-cta{position:relative;overflow:hidden}
 .copied-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#041a20;color:var(--accent);font:600 .8rem/1 var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;border-radius:inherit;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
 .copied .copied-ov{opacity:1;transform:none}
+
+/* ===== interaction batch: items 2,3,4,5,6,10,11,12,13,14,15 ===== */
+/* 2. progress hairline */
+.ph-line{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none}
+.ph-line i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+/* 3. cascade reveals: per-item delay set by site.js (--vd) */
+.vr{transition-delay:var(--vd,0s)}
+/* 4. sliding underline */
+.nav-links a:not(.gh-ico):not(.story-toggle):not(.pk-hint){text-decoration:none!important;background-image:linear-gradient(var(--accent),var(--accent));background-size:0 1px;background-repeat:no-repeat;background-position:0 96%;transition:background-size .28s,color .15s}
+.nav-links a:not(.gh-ico):not(.story-toggle):not(.pk-hint):hover{background-size:100% 1px}
+.nav-links a[aria-current]{text-decoration:none!important;background-size:100% 1px}
+.xp a,.aside a,.campus a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s,color .2s}
+.xp a:hover,.aside a:hover,.campus a:hover{background-size:100% 1px;color:var(--accent)}
+/* 5. card-contained hover glow (desktop only) */
+@media (hover:hover) and (pointer:fine){
+.card,.featured{position:relative}
+.card::after,.featured::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#22d3ee12,transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::after,.featured:hover::after{opacity:1}
+}
+/* 6. press physics */
+.quick a:active,.btn:active,.see-more:active,.cp-item:active,.pk-hint:active{transform:scale(.96)}
+.card:active,.featured:active{transform:scale(.98)}
+/* 7. spade hover flip (classic nav) */
+.wordmark svg{transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.wordmark:hover svg{transform:rotateY(180deg)}
+@media (hover:none){.wordmark:hover svg{transform:none}}
+/* 10. cross-page view transitions (Chrome/Edge; others navigate as before) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .2s ease both}
+::view-transition-new(root){animation:vtIn .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+/* 11. command palette */
+.pk-hint{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--ink-faint);border:1px solid var(--pill-border);border-radius:6px;padding:.2rem .45rem;background:none;cursor:pointer;transition:color .2s,border-color .2s}
+.pk-hint:hover{color:var(--accent);border-color:var(--accent)}
+@media (width<=640px){.pk-hint{display:none}}
+.pk-wrap{position:fixed;inset:0;z-index:300;background:#000000a6;backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:18vh 16px 16px;opacity:0;transition:opacity .18s}
+.pk-wrap.open{opacity:1}
+.pk{width:min(480px,100%);background:#0a0a0a;border:1px solid var(--hairline);border-radius:12px;overflow:hidden;box-shadow:0 24px 80px #000c;transform:translateY(8px);transition:transform .18s}
+.pk-wrap.open .pk{transform:none}
+.pk-in{width:100%;background:none;border:none;border-bottom:1px solid var(--hairline);color:var(--ink);font-family:var(--mono);font-size:.95rem;padding:14px 16px;outline:none}
+.pk-list{list-style:none;max-height:300px;overflow:auto;padding:6px;margin:0}
+.pk-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;color:var(--ink-dim);font-size:.86rem;cursor:pointer}
+.pk-list li .pk-kind{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.pk-list li.sel{background:#22d3ee14;color:var(--ink)}
+.pk-list li.sel .pk-kind{color:var(--accent)}
+.pk-list li.pk-none{cursor:default;justify-content:center;color:var(--ink-faint)}
+/* 12. terminal */
+.term{border:1px solid var(--hairline);border-radius:12px;background:#050807;overflow:hidden;font-family:var(--mono);cursor:text}
+.term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hairline);background:#0a0a0a}
+.term-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff1f}
+.term-bar span{margin-left:6px;font-size:.66rem;letter-spacing:.08em;color:var(--ink-faint)}
+.term-body{padding:14px 14px 4px;max-height:280px;overflow-y:auto;font-size:.8rem;line-height:1.65}
+.term-body .t-cmd{color:#fafafa}
+.term-body .t-out{color:#8a8a93;white-space:pre-wrap}
+.term-row{display:flex;align-items:center;gap:8px;padding:6px 14px 14px}
+.term-ps{color:var(--accent);font-size:.8rem}
+.term-in{flex:1;background:none;border:none;outline:none;color:#fafafa;font-family:var(--mono);font-size:.8rem;caret-color:var(--accent)}
+/* 13. now strip */
+.now-line{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--ink-dim);margin-top:2px}
+.now-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:nowPulse 2.6s ease-in-out infinite}
+@keyframes nowPulse{50%{opacity:.45}}
+.now-sep{color:var(--ink-faint)}
+/* 14. github activity */
+.gh-item{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;margin-top:10px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.gh-item:hover{border-color:var(--pill-border);transform:translateY(-2px)}
+.gh-item .gh-name{font-weight:700;font-size:.95rem;display:block}
+.gh-item .gh-desc{color:var(--ink-dim);font-size:.82rem;display:block;margin-top:3px}
+.gh-item .gh-meta{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;color:var(--ink-faint);white-space:nowrap;text-align:right}
+.gh-loading{color:var(--ink-faint);font-family:var(--mono);font-size:.74rem;margin-top:10px}
+/* 15. research pipeline diagram */
+.pipe-c{margin:26px 0 0;border:1px solid var(--hairline);border-radius:14px;background:var(--bg-lift);padding:22px 18px 16px;overflow:hidden}
+.pipe-c svg{width:100%;height:auto;display:block}
+.pipe-c .packet{offset-path:path("M110 75 H530");offset-rotate:0deg;animation:pkMove 4.2s linear infinite;animation-play-state:paused}
+.pipe-c.play .packet{animation-play-state:running}
+@keyframes pkMove{from{offset-distance:0%}to{offset-distance:100%}}
+.pipe-c .brk-x{animation:brkPulse 1.8s ease-in-out infinite;animation-play-state:paused}
+.pipe-c.play .brk-x{animation-play-state:running}
+@keyframes brkPulse{0%,100%{opacity:.3}50%{opacity:1}}
+.pipe-c .cap{color:var(--ink-faint);font-size:.78rem;font-style:italic;text-align:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){
+.pk-wrap,.pk{transition:none}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+.now-dot{animation:none}
+.pipe-c .packet,.pipe-c .brk-x{animation:none}
+.wordmark svg{transition:none}
+}
+/* now-line mobile: keep time on one line, drop the focus text on small screens */
+#now-time{white-space:nowrap}
+@media (width<=640px){.now-what{display:none}}
