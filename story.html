@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:image" content="https://brightshadow.xyz/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sheldon Menezes logo, a white outlined spade on black"><meta name="twitter:image" content="https://brightshadow.xyz/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="story.css?v=37">
+<link rel="stylesheet" href="story.css?v=38">
 <style>
 /* v31 light pass: no cursor orb; light lives on the surface - paper pool, tight halo, crack rim facing the pointer */
 .mark-orbit .g2{--s:1.55;filter:blur(26px)}
@@ -272,7 +272,7 @@ body.nav-away .scrollbar{opacity:1}
 </footer>
 
 <script>
-/* v30: inlined with the light pass so the whole change ships in one commit/deploy.
+/* v30+: inlined engine - pointer light, v33 story-animation pass, scroll-restore, melt.
    Pointer light: range 260px, steep response, no tracking lag, snap to cursor tip.
    v33: story-animation pass - entry nav swap, staggered name beat, spade flies home,
    pipeline nodes wake, timeline dots ignite, two-stage chapter titles, progress hairline,
@@ -376,7 +376,7 @@ function lightTick(t){
  }
  if (!follow && !reduce) angC += 30 * dt;
  angC = ((angC % 360) + 360) % 360;
- var AMB = 0.34; var target = AMB; if (ptr && !coarse && !flatMode) { target = (m.inside) ? 1 : (follow ? AMB + (1 - AMB) * Math.pow(n, 2.2) : AMB); }
+ var AMB = 0.16; var target = AMB; if (ptr && !coarse && !flatMode) { target = (m.inside) ? 1 : (follow ? AMB + (1 - AMB) * Math.pow(n, 2.2) : AMB); }
  lvlC += (target - lvlC) * (1 - Math.exp(-dt * 14));
  pulseT *= Math.exp(-dt * 2.6);
  markOrbit.style.setProperty('--ang', angC.toFixed(1));
@@ -446,6 +446,29 @@ var io = new IntersectionObserver(function(es){
   });
 }, {threshold:.08, rootMargin:'0px 0px 6% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+/* chapter + finale titles: per-character cascade (replaces block reveal on those titles) */
+if (!reduce) {
+  document.querySelectorAll('.ch-body h2, .finale h2').forEach(function(h){
+    h.setAttribute('aria-label', h.textContent);
+    var idx = 0;
+    (function split(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split('').forEach(function(ch){
+            var s = document.createElement('span');
+            s.className = 'lc'; s.setAttribute('aria-hidden','true');
+            s.style.setProperty('--ld', (idx++ * 0.022).toFixed(3) + 's');
+            s.textContent = ch; frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else split(n);
+      });
+    })(h);
+    h.classList.add('rv','lc-split'); io.observe(h);
+  });
+}
 
 /* stagger inside grids */
 document.querySelectorAll('[data-stagger]').forEach(function(group){
@@ -565,7 +588,6 @@ if (!navAway) { if (reduce || flatMode) navSwap(); else setTimeout(navSwap, 550)
 /* no idle polling: frame() output depends only on scroll/viewport, and the
    spade light runs on its own rAF - the engine sleeps between scroll events */
 })();
-
 </script>
 <script>
 /* copy-email feedback: Copied! overlay on the pill itself (shared with the classic Connect popover) */
