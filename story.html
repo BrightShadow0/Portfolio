@@ -290,8 +290,15 @@ var body = document.body;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 try {
   var savedY = parseInt(sessionStorage.getItem('storyY') || '0', 10);
-  if (savedY > 0 && !location.hash) window.scrollTo(0, savedY);
-  addEventListener('beforeunload', function(){ sessionStorage.setItem('storyY', String(window.scrollY || window.pageYOffset || 0)); });
+  var saveY = function(){ sessionStorage.setItem('storyY', String(window.scrollY || window.pageYOffset || 0)); };
+  addEventListener('beforeunload', saveY);
+  addEventListener('pagehide', saveY);
+  var lastSave = 0;
+  addEventListener('scroll', function(){ var n = Date.now(); if (n - lastSave > 400) { lastSave = n; saveY(); } }, {passive:true});
+  if (savedY > 0 && !location.hash) {
+    var restoreY = function(){ document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, savedY); };
+    restoreY(); setTimeout(restoreY, 100); setTimeout(restoreY, 600); setTimeout(restoreY, 1500);
+  }
 } catch (e) {}
 
 /* debug/screenshot hooks: #p=0.42 forces pin progress; #all=1 reveals everything */
