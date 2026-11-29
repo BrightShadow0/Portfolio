@@ -105,11 +105,6 @@ if(CMDS[c])CMDS[c]();else line('command not found: '+c+' - try "help"')}
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'){run(inp.value);inp.value=''}e.stopPropagation()});
 term.addEventListener('click',function(){inp.focus()})})();
 
-/* 13. now strip clock */
-(function(){var el=document.getElementById('now-time');if(!el)return;
-function t(){el.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date())+' IST'}
-t();setInterval(t,30000)})();
-
 /* 14. github activity (public API, hourly cache, silent on failure) */
 (function(){var box=document.getElementById('gh-list');if(!box)return;var sec=document.getElementById('gh');
 function rel(iso){var d=(Date.now()-new Date(iso).getTime())/864e5;return d<1?'today':d<2?'1d ago':d<31?Math.floor(d)+'d ago':Math.floor(d/30)+'mo ago'}
