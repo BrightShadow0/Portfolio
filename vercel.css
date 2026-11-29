@@ -102,9 +102,6 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .copied .copied-ov{opacity:1;transform:none}
 
 /* ===== interaction batch: items 2,3,4,5,6,10,11,12,13,14,15 ===== */
-/* 2. progress hairline */
-.ph-line{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none}
-.ph-line i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 /* 3. cascade reveals: per-item delay set by site.js (--vd) */
 .vr{transition-delay:var(--vd,0s)}
 /* 4. sliding underline */
