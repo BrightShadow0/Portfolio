@@ -41,6 +41,53 @@ html{scrollbar-width:thin;scrollbar-color:#22d3ee47 #0c0f0d}
 ::-webkit-scrollbar-track{background:#0c0f0d}
 ::-webkit-scrollbar-thumb{background:#22d3ee40;border-radius:8px;border:2px solid #0c0f0d}
 ::-webkit-scrollbar-thumb:hover{background:#22d3ee80}
+/* unified nav: spade wordmark, current page, GitHub icon */
+.wordmark{display:inline-flex;align-items:center;color:var(--ink);padding:12px 0}
+.wordmark:hover{color:var(--accent)}
+.nav-links a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent)}
+.nav-links a.gh-ico{display:inline-flex;align-items:center;color:var(--ink-dim);padding:6px;margin:-6px 0}
+.nav-links a.gh-ico:hover{color:var(--accent);text-decoration:none}
+/* anchor jumps clear the fixed nav */
+[id]{scroll-margin-top:76px}
+/* skip to content */
+.skip{position:fixed;left:12px;top:-80px;z-index:200;background:#0a0a0a;color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:.6rem 1rem;font-size:.85rem;text-decoration:none;transition:top .2s}
+.skip:focus-visible{top:12px}
+/* back to top pill */
+.to-top{position:fixed;right:18px;bottom:18px;z-index:90;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s,color .2s,border-color .2s;font:600 .72rem/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;color:var(--ink-dim);background:#0a0a0ad9;border:1px solid var(--pill-border);border-radius:999px;padding:.65rem 1rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{color:var(--accent);border-color:var(--accent)}
+/* project rows: hover preview (desktop), inline thumbnail (touch/mobile) */
+.row-lg{position:relative}
+.row-lg .prev{display:none}
+@media (hover:hover) and (min-width:701px){
+  .row-lg .prev{display:block;position:fixed;right:48px;top:50%;width:300px;z-index:80;transform:translateY(-46%) rotate(1.5deg) scale(.96);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+  .row-lg:hover .prev{opacity:1;transform:translateY(-50%) rotate(0deg) scale(1)}
+  .row-lg .prev img{width:100%;display:block;border-radius:10px;border:1px solid var(--pill-border);box-shadow:0 24px 70px #000d}
+}
+@media (hover:none),(max-width:700px){
+  .row-lg{flex-wrap:wrap}
+  .row-lg .prev{display:block;flex-basis:100%;margin-top:14px}
+  .row-lg .prev img{width:100%;display:block;border-radius:10px;border:1px solid var(--hairline)}
+}
+/* Connect popover in the top bar (classic mode) */
+.connect{position:relative}
+.connect>summary{list-style:none;user-select:none;-webkit-user-select:none;font-size:.82rem;font-weight:500;color:var(--accent);border:1px solid var(--pill-border);border-radius:999px;padding:.32rem .9rem;cursor:pointer;white-space:nowrap;transition:border-color .2s,box-shadow .2s}
+.connect>summary::-webkit-details-marker{display:none}
+.connect>summary:hover,.connect[open]>summary{border-color:var(--accent);box-shadow:0 0 0 3px #22d3ee22}
+.connect-pop{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;background:#0a0a0a;border:1px solid var(--hairline);border-radius:12px;padding:6px;box-shadow:0 18px 60px #000c;z-index:130;display:flex;flex-direction:column}
+.cp-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;color:var(--ink);font-size:.9rem;text-decoration:none;text-align:left}
+.cp-item:hover{background:#ffffff0a;color:var(--ink);text-decoration:none}
+.cp-sub{color:var(--ink-faint);font-size:.72rem;font-family:var(--mono,ui-monospace,monospace)}
+.cp-row{display:flex;align-items:center;gap:4px}
+.cp-row .grow{flex:1;min-width:0}
+.cp-copy{font:600 .66rem/1 var(--mono,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);background:none;border:1px solid var(--pill-border);border-radius:999px;padding:.42rem .7rem;margin-right:6px;cursor:pointer;flex:none;transition:color .2s,border-color .2s}
+.cp-copy:hover,.cp-copy.ok{color:var(--accent);border-color:var(--accent)}
+@media (pointer:coarse),(max-width:700px){
+  .connect>summary{padding:.55rem 1rem}
+  .cp-item{padding:13px 12px}
+  .connect{position:static}
+  .connect-pop{position:fixed;left:14px;right:14px;top:64px;min-width:0}
+}
 /* polish: keyboard focus ring, larger tap targets on touch, balanced headings */
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #22d3ee;outline-offset:3px;border-radius:2px}
 h1,h2,h3{text-wrap:balance}
