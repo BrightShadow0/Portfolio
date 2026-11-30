@@ -41,6 +41,7 @@ var items=[
 {t:'About',k:'page',u:'index.html'},
 {t:'Projects',k:'page',u:'projects.html'},
 {t:'Research',k:'page',u:'research.html'},
+{t:'Reviews',k:'page',u:'reviews.html'},
 {t:'Education',k:'page',u:'education.html'},
 {t:'Coursework',k:'page',u:'course-projects.html'},
 {t:'Story mode',k:'page',u:'story.html'},
