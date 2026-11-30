@@ -171,3 +171,9 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .wordmark svg{transition:none}
 }
 .nav-inner>.pk-hint{margin-right:auto}
+.grp{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin:26px 0 6px;display:flex;align-items:center;gap:9px}
+.grp::before{content:"";width:6px;height:6px;border-radius:50%;box-sizing:border-box}
+.grp.on{color:var(--accent)}
+.grp.on::before{background:var(--accent)}
+.grp.off::before{border:1px solid var(--ink-faint)}
+@media (width<=480px){.nav-inner{padding-inline:12px;gap:8px}.nav-links{gap:10px}.nav-links a,.connect summary{font-size:.72rem}}
