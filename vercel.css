@@ -176,4 +176,4 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .grp.on{color:var(--accent)}
 .grp.on::before{background:var(--accent)}
 .grp.off::before{border:1px solid var(--ink-faint)}
-@media (width<=480px){.nav-inner{padding-inline:12px;gap:8px}.nav-links{gap:10px}.nav-links a,.connect summary{font-size:.72rem}}
+@media (width<=480px){.nav-inner{padding:10px 14px;gap:8px 8px;flex-wrap:wrap}.nav-links{gap:10px}.nav-links a,.connect summary{font-size:.72rem}}
