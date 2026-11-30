@@ -95,3 +95,5 @@ fetch('https://api.github.com/users/BrightShadow0/repos?sort=pushed&per_page=3')
 (function(){var f=document.querySelector('.pipe-c');if(!f)return;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)f.classList.add('play')})},{threshold:.3}).observe(f)})();
+/* platform-aware palette hint: ⌘K on Apple, Ctrl K elsewhere */
+(function(){var apple=/Mac|iPhone|iPad|iPod/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent);document.querySelectorAll('.pk-hint').forEach(function(b){b.textContent=apple?'\u2318K':'Ctrl K';b.setAttribute('aria-label','Open command palette ('+(apple?'Command':'Control')+' K)')})})();
