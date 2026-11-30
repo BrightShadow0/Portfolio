@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:image" content="https://brightshadow.xyz/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sheldon Menezes logo, a white outlined spade on black"><meta name="twitter:image" content="https://brightshadow.xyz/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="story.css?v=40">
+<link rel="stylesheet" href="story.css?v=41">
 <style>
 /* v31 light pass: no cursor orb; light lives on the surface - paper pool, tight halo, crack rim facing the pointer */
 .mark-orbit .g2{--s:1.55;filter:blur(26px)}
@@ -68,9 +68,6 @@ body.flat .mark-orbit::before{left:92.5px;top:92.5px}
 <a href="#research">Research</a>
 <a href="#education" class="hide-sm">Education</a>
 <a href="#contact" class="hide-sm">Contact</a>
-<span class="sep" aria-hidden="true"></span>
-<a href="terminal.html">Terminal</a>
-<a class="exit" href="index.html">Classic</a>
 </nav>
 
 <!-- chapter progress -->
@@ -259,7 +256,6 @@ body.flat .mark-orbit::before{left:92.5px;top:92.5px}
 <div class="foot-inner">
 <div class="links">
 <a href="#intro">↑ Top</a>
-<a href="index.html">Classic view</a>
 
 </div>
 <span>© 2026 Sheldon Menezes</span>
@@ -584,5 +580,51 @@ if (!navAway) { if (reduce || flatMode) navSwap(); else setTimeout(navSwap, 550)
 </script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* command palette (Cmd/Ctrl+K), keyboard only in story mode: chapters + Classic + Terminal */
+(function(){
+var map={about:'index.html',projects:'projects.html',research:'research.html',education:'education.html',contact:'index.html'};
+function classicUrl(){var chs=document.querySelectorAll('.chapter'),mid=scrollY+innerHeight*0.4,a=null;for(var i=0;i<chs.length;i++){if(chs[i].offsetTop<=mid)a=chs[i]}return (a&&map[a.id])||'index.html'}
+var items=[
+{t:'Classic mode',k:'mode',f:classicUrl},
+{t:'Terminal mode',k:'mode',u:'terminal.html'},
+{t:'About',k:'chapter',u:'#about'},
+{t:'Projects',k:'chapter',u:'#projects'},
+{t:'Research',k:'chapter',u:'#research'},
+{t:'Education',k:'chapter',u:'#education'},
+{t:'Contact',k:'chapter',u:'#contact'},
+{t:'Copy email',k:'action'},
+{t:'LinkedIn',k:'link',u:'https://www.linkedin.com/in/sheldon-menezes/'},
+{t:'GitHub',k:'link',u:'https://github.com/BrightShadow0'}];
+var wrap=document.createElement('div');wrap.className='pk-wrap';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','Command palette');wrap.hidden=true;
+var panel=document.createElement('div');panel.className='pk';
+var inp=document.createElement('input');inp.className='pk-in';inp.placeholder='Jump to...';inp.setAttribute('aria-label','Filter commands');
+var list=document.createElement('ul');list.className='pk-list';
+panel.appendChild(inp);panel.appendChild(list);wrap.appendChild(panel);document.body.appendChild(wrap);
+var sel=0,vis=[];
+function copyMail(li){function done(){if(li){var t=li.firstChild;t.textContent='Copied!';setTimeout(function(){t.textContent='Copy email'},1200)}}
+try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('turingtestdummy1@gmail.com').then(done,done)}else{done()}}catch(e){done()}}
+function render(){var q=inp.value.trim().toLowerCase();vis=items.filter(function(i){return !q||i.t.toLowerCase().indexOf(q)>-1});
+list.innerHTML='';if(sel>=vis.length)sel=Math.max(0,vis.length-1);
+if(!vis.length){var n=document.createElement('li');n.className='pk-none';n.textContent='No matches';list.appendChild(n);return}
+vis.forEach(function(it,idx){var li=document.createElement('li');var name=document.createElement('span');name.textContent=it.t;var kind=document.createElement('span');kind.className='pk-kind';kind.textContent=it.k;
+li.appendChild(name);li.appendChild(kind);if(idx===sel)li.classList.add('sel');
+li.addEventListener('click',function(){activate(it,li)});li.addEventListener('pointermove',function(){if(sel!==idx){sel=idx;paint()}});
+list.appendChild(li)})}
+function paint(){Array.prototype.forEach.call(list.children,function(li,idx){li.classList.toggle('sel',idx===sel)})}
+function activate(it,li){if(it.f){location.href=it.f();return}if(it.u){if(it.k==='link'){window.open(it.u,'_blank','noopener')}else if(it.u.charAt(0)==='#'){close();location.hash=it.u}else{location.href=it.u}return}copyMail(li)}
+function open(){wrap.hidden=false;requestAnimationFrame(function(){wrap.classList.add('open')});inp.value='';sel=0;render();inp.focus()}
+function close(){wrap.classList.remove('open');setTimeout(function(){wrap.hidden=true},180)}
+addEventListener('keydown',function(e){
+if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();wrap.hidden?open():close();return}
+if(wrap.hidden)return;
+if(e.key==='Escape'){close()}
+else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,vis.length-1);paint()}
+else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);paint()}
+else if(e.key==='Enter'&&vis[sel]){activate(vis[sel],list.children[sel])}});
+inp.addEventListener('input',function(){sel=0;render()});
+wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
+})();
+</script>
 </body>
 </html>
