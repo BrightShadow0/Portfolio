@@ -112,8 +112,8 @@ body.nav-away .dock{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dock a:hover{color:var(--ink);background:#ffffff10}
 .dock a.here{color:var(--accent)}
 .dock .sep{width:1px;height:16px;background:var(--hairline);margin-inline:4px;flex:none}
-.dock a.exit{color:var(--ink);border:1px solid var(--pill-border)}
-.dock a.exit:hover{border-color:var(--accent);color:var(--accent)}
+.dock a.exit{color:var(--ink)}
+.dock a.exit:hover{color:var(--accent)}
 
 /* ---- chapter progress dots ---- */
 .dots{
