@@ -53,28 +53,13 @@ main{flex:1;display:flex;min-height:0}
 .tmode-bar span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.wordmark svg{transition:none}}
-/* command palette (keyboard only in story mode) */
-.pk-wrap[hidden]{display:none}
-.pk-wrap{position:fixed;inset:0;z-index:300;background:#000000a6;backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:18vh 16px 16px;opacity:0;transition:opacity .18s}
-.pk-wrap.open{opacity:1}
-.pk{width:min(480px,100%);background:#0a0a0a;border:1px solid var(--hairline);border-radius:12px;overflow:hidden;box-shadow:0 24px 80px #000c;transform:translateY(8px);transition:transform .18s}
-.pk-wrap.open .pk{transform:none}
-.pk-in{width:100%;background:none;border:none;border-bottom:1px solid var(--hairline);color:var(--ink);font-family:var(--mono);font-size:.95rem;padding:14px 16px;outline:none}
-.pk-list{list-style:none;max-height:300px;overflow:auto;padding:6px;margin:0}
-.pk-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;color:var(--ink-dim);font-size:.86rem;cursor:pointer}
-.pk-list li .pk-kind{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
-.pk-list li.sel{background:#9ad6dd14;color:var(--ink)}
-.pk-list li.sel .pk-kind{color:var(--accent)}
-.pk-list li.pk-none{cursor:default;justify-content:center;color:var(--ink-faint)}
-@media (prefers-reduced-motion:reduce){.pk-wrap,.pk{transition:none}}
-.nav-inner .wordmark{margin-right:auto}
 </style>
 </head>
 <body id='top'>
-<nav><div class="nav-inner"><a class="wordmark" href="index.html" aria-label="Home"><svg viewBox="0 0 200 200" width="18" height="18" aria-hidden="true" focusable="false"><path d="M100 14 C106 32 180 78 180 114 C180 150 140 172 110 150 C109 166 111 177 119 185 L100 185 L81 185 C89 177 91 166 90 150 C60 172 20 150 20 114 C20 78 94 32 100 14 Z" transform="translate(100 101) scale(.82) translate(-100 -101)" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg></a><div class="nav-links"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="education.html">Education</a></div></div></nav>
+<nav><div class="nav-inner"><a class="wordmark" href="index.html" aria-label="Home"><svg viewBox="0 0 200 200" width="18" height="18" aria-hidden="true" focusable="false"><path d="M100 14 C106 32 180 78 180 114 C180 150 140 172 110 150 C109 166 111 177 119 185 L100 185 L81 185 C89 177 91 166 90 150 C60 172 20 150 20 114 C20 78 94 32 100 14 Z" transform="translate(100 101) scale(.82) translate(-100 -101)" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg></a><a class="term-toggle" href="terminal.html" aria-current="page" title="Terminal mode"><span class="tk" aria-hidden="true">&gt;_</span> Terminal</a></div></nav>
 <main id="main">
 <div class="tmode" id="term">
-<div class="tmode-bar"><i></i><i></i><i></i><span>sheldon@portfolio ~</span><span class="tm-modes"><a href="index.html">classic</a><a href="story.html">story</a></span></div>
+<div class="tmode-bar"><i></i><i></i><i></i><span>sheldon@portfolio ~</span></div>
 <div class="tmode-body" id="tout"></div>
 <div class="tmode-row"><span class="term-ps">$</span><input class="tmode-in" id="tin" type="text" aria-label="Terminal command input" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
 </div>
@@ -118,50 +103,6 @@ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){run(inp.value);in
 term.addEventListener('click',function(){inp.focus()});
 lines(['Last login: just now on ttys001','Sheldon Menezes - portfolio shell','Type "help" to see available commands.']);
 inp.focus();
-})();
-</script>
-<script>
-/* command palette (Cmd/Ctrl+K), keyboard only in terminal mode */
-(function(){
-var items=[
-{t:'Classic mode',k:'mode',u:'index.html'},
-{t:'Story mode',k:'mode',u:'story.html'},
-{t:'About',k:'page',u:'index.html'},
-{t:'Projects',k:'page',u:'projects.html'},
-{t:'Research',k:'page',u:'research.html'},
-{t:'Education',k:'page',u:'education.html'},
-{t:'Coursework',k:'page',u:'course-projects.html'},
-{t:'Copy email',k:'action'},
-{t:'LinkedIn',k:'link',u:'https://www.linkedin.com/in/sheldon-menezes/'},
-{t:'GitHub',k:'link',u:'https://github.com/BrightShadow0'}];
-var wrap=document.createElement('div');wrap.className='pk-wrap';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','Command palette');wrap.hidden=true;
-var panel=document.createElement('div');panel.className='pk';
-var inp=document.createElement('input');inp.className='pk-in';inp.placeholder='Jump to...';inp.setAttribute('aria-label','Filter commands');
-var list=document.createElement('ul');list.className='pk-list';
-panel.appendChild(inp);panel.appendChild(list);wrap.appendChild(panel);document.body.appendChild(wrap);
-var sel=0,vis=[];
-function copyMail(li){function done(){if(li){var t=li.firstChild;t.textContent='Copied!';setTimeout(function(){t.textContent='Copy email'},1200)}}
-try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('turingtestdummy1@gmail.com').then(done,done)}else{done()}}catch(e){done()}}
-function render(){var q=inp.value.trim().toLowerCase();vis=items.filter(function(i){return !q||i.t.toLowerCase().indexOf(q)>-1});
-list.innerHTML='';if(sel>=vis.length)sel=Math.max(0,vis.length-1);
-if(!vis.length){var n=document.createElement('li');n.className='pk-none';n.textContent='No matches';list.appendChild(n);return}
-vis.forEach(function(it,idx){var li=document.createElement('li');var name=document.createElement('span');name.textContent=it.t;var kind=document.createElement('span');kind.className='pk-kind';kind.textContent=it.k;
-li.appendChild(name);li.appendChild(kind);if(idx===sel)li.classList.add('sel');
-li.addEventListener('click',function(){activate(it,li)});li.addEventListener('pointermove',function(){if(sel!==idx){sel=idx;paint()}});
-list.appendChild(li)})}
-function paint(){Array.prototype.forEach.call(list.children,function(li,idx){li.classList.toggle('sel',idx===sel)})}
-function activate(it,li){if(it.f){location.href=it.f();return}if(it.u){if(it.k==='link'){window.open(it.u,'_blank','noopener')}else if(it.u.charAt(0)==='#'){close();location.hash=it.u}else{location.href=it.u}return}copyMail(li)}
-function open(){wrap.hidden=false;requestAnimationFrame(function(){wrap.classList.add('open')});inp.value='';sel=0;render();inp.focus()}
-function close(){wrap.classList.remove('open');setTimeout(function(){wrap.hidden=true},180)}
-addEventListener('keydown',function(e){
-if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();wrap.hidden?open():close();return}
-if(wrap.hidden)return;
-if(e.key==='Escape'){close()}
-else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,vis.length-1);paint()}
-else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);paint()}
-else if(e.key==='Enter'&&vis[sel]){activate(vis[sel],list.children[sel])}});
-inp.addEventListener('input',function(){sel=0;render()});
-wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
 })();
 </script>
 </body>
