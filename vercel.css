@@ -177,3 +177,10 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .grp.on::before{background:var(--accent)}
 .grp.off::before{border:1px solid var(--ink-faint)}
 @media (width<=480px){.nav-inner{padding:10px 14px;gap:8px 8px;flex-wrap:wrap}.nav-links{gap:10px}.nav-links a,.connect summary{font-size:.72rem}}
+.kb{display:grid;grid-template-columns:1.9fr 1fr;gap:0;margin-top:30px;border-top:1px solid var(--hairline)}
+.kb-col{padding-top:6px;min-width:0}
+.kb-col.off{border-left:1px solid var(--hairline);padding-left:32px;margin-left:32px}
+.kb .grp{margin:18px 0 10px;font-size:.72rem}
+.kb-col.off .xp li::before{color:var(--ink-faint)}
+.kb-col.off .xp,.kb-col.off .xp li{color:var(--ink-dim)}
+@media (width<=720px){.kb{grid-template-columns:1fr}.kb-col.off{border-left:0;margin-left:0;padding-left:0;margin-top:26px;border-top:1px dashed var(--pill-border);padding-top:8px}}
