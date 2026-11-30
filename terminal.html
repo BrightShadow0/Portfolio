@@ -32,7 +32,7 @@ main{flex:1;display:flex;min-height:0}
 .tmode-bar .tm-modes{margin-left:auto;display:flex;gap:14px}
 .tmode-bar .tm-modes a{color:var(--ink-faint);font-size:.68rem;letter-spacing:.08em;text-decoration:none}
 .tmode-bar .tm-modes a:hover{color:var(--accent)}
-.tmode-body{flex:1;overflow-y:auto;padding:18px 18px 8px;font-size:.84rem;line-height:1.7}
+.tmode-body{flex:1;overflow-y:auto;padding:22px 20px 8px;font-size:.84rem;line-height:1.7}
 .t-cmd{color:var(--ink)}
 .t-cmd::before{content:'$ ';color:var(--accent)}
 .t-out{color:var(--ink-dim);white-space:pre-wrap}
@@ -53,13 +53,16 @@ main{flex:1;display:flex;min-height:0}
 .tmode-bar span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.wordmark svg{transition:none}}
+.tmode{animation:tm-on .55s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 50%}
+.tmode::before{content:"";position:fixed;left:0;right:0;top:50%;height:1px;background:var(--accent);box-shadow:0 0 18px 2px #9ad6dd88;opacity:0;pointer-events:none;animation:tm-line .55s ease-out both}
+@keyframes tm-on{0%{opacity:0;clip-path:inset(49.5% 0 49.5% 0);filter:brightness(1.8)}45%{opacity:1;clip-path:inset(49.5% 0 49.5% 0)}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
+@keyframes tm-line{0%{opacity:0;transform:scaleX(.1)}30%{opacity:1;transform:scaleX(1)}60%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tmode,.tmode::before{animation:none}}
 </style>
 </head>
 <body id='top'>
-<nav><div class="nav-inner"><a class="wordmark" href="index.html" aria-label="Home"><svg viewBox="0 0 200 200" width="18" height="18" aria-hidden="true" focusable="false"><path d="M100 14 C106 32 180 78 180 114 C180 150 140 172 110 150 C109 166 111 177 119 185 L100 185 L81 185 C89 177 91 166 90 150 C60 172 20 150 20 114 C20 78 94 32 100 14 Z" transform="translate(100 101) scale(.82) translate(-100 -101)" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg></a><a class="term-toggle" href="terminal.html" aria-current="page" title="Terminal mode"><span class="tk" aria-hidden="true">&gt;_</span> Terminal</a></div></nav>
 <main id="main">
 <div class="tmode" id="term">
-<div class="tmode-bar"><i></i><i></i><i></i><span>sheldon@portfolio ~</span></div>
 <div class="tmode-body" id="tout"></div>
 <div class="tmode-row"><span class="term-ps">$</span><input class="tmode-in" id="tin" type="text" aria-label="Terminal command input" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
 </div>
@@ -80,10 +83,11 @@ function copyMail(){try{if(navigator.clipboard&&navigator.clipboard.writeText){n
 var MAIL='turingtestdummy1@gmail.com';
 var LI='https://www.linkedin.com/in/sheldon-menezes/',GH='https://github.com/BrightShadow0';
 var CMDS={
-help:function(){lines(['Available commands:','  about       who I am','  projects    things I have built and am building','  research    the ICDEC 2026 paper','  education   where I study and what I run','  contact     email and socials','  socials     LinkedIn and GitHub','  story       switch to story mode','  classic     back to the classic site','  clear       wipe the screen'])},
+help:function(){lines(['Available commands:','  about       who I am','  projects    things I have built and am building','  research    the ICDEC 2026 paper','  reviews     advisory work: website reviews','  education   where I study and what I run','  contact     email and socials','  socials     LinkedIn and GitHub','  story       switch to story mode','  classic     back to the classic site','  clear       wipe the screen'])},
 whoami:function(){line('Sheldon Menezes - computer engineering student in Mumbai. Builds web apps; researches how security failures travel through multi-agent LLM pipelines.')},
 about:function(){lines(['Sheldon Menezes, computer engineering student in Mumbai.','Builds small web apps and interactive sites. Researches how security failures travel through multi-agent LLM pipelines.','Off the keyboard: video editing, football and badminton.'])},
 projects:function(){lines(['LifeFlow - a personal workspace for planning tasks and notes. HTML/CSS/JS.','  https://brightshadow0.github.io/LifeFlow/','WINDLAB - interactive 3D wind-turbine simulator: conventional, whale-tubercle and vertical-axis designs compared. Three.js.','  https://brightshadow0.github.io/WINDLAB/','Prompt Injection Playground - test LLM defenses behind a toggleable defense layer. In progress, Python + FastAPI.','Injection CTF - attack a defended LLM agent level by level. In progress.','TCREI prompting workshop kit - teachable AI workshop package. In progress.','Type "classic" and head to Projects for the full page.'])},
+reviews:function(){lines(['GODSTOCKSS - website review','14 suggested improvements across design, functionality and usability.','Type "classic" and head to Reviews for the full page.'])},
 research:function(){lines(['Locating the Break (ICDEC 2026)','Security-specific failure attribution at agent hand-offs in multi-agent LLM code generation pipelines.','Proposes HOSA (Hand-Off Security Attribution): log every agent transition, link each vulnerability to the hand-off and reasoning step that introduced it.','Status: full-scale multi-model evaluation ongoing.'])},
 education:function(){lines(['SVKM\'s NMIMS MPSTME, Mumbai - MBA Tech, Computer Engineering (first year).','ACM MPSTME - Research and Development executive.','CSI MPSTME - Research and Development head.'])},
 contact:function(){line('Email: '+MAIL+copyMail());html('LinkedIn: <a href="'+LI+'" target="_blank" rel="noopener noreferrer">in/sheldon-menezes</a>');html('GitHub: <a href="'+GH+'" target="_blank" rel="noopener noreferrer">@BrightShadow0</a>')},
@@ -91,7 +95,7 @@ socials:function(){html('LinkedIn: <a href="'+LI+'" target="_blank" rel="noopene
 story:function(){go('story.html')},
 classic:function(){go('index.html')},
 exit:function(){go('index.html')},
-ls:function(){line('about.txt  projects.txt  research.txt  education.txt  contact.txt')},
+ls:function(){line('about.txt  projects.txt  research.txt  reviews.txt  education.txt  contact.txt')},
 who:function(){CMDS.whoami()},
 hello:function(){line('hey. type "help" if you are lost.')},
 hi:function(){CMDS.hello()}
@@ -101,7 +105,7 @@ if(c==='clear'){body.innerHTML='';return}
 if(CMDS[c])CMDS[c]();else line('command not found: '+c+' - try "help"')}
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'){run(inp.value);inp.value=''}e.stopPropagation()});
 term.addEventListener('click',function(){inp.focus()});
-lines(['Last login: just now on ttys001','Sheldon Menezes - portfolio shell','Type "help" to see available commands.']);
+setTimeout(function(){lines(['Terminal mode on.','Sheldon Menezes - portfolio shell','Type "help" to see available commands.'])},reduce?0:420);
 inp.focus();
 })();
 </script>
