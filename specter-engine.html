@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="A puzzle-game engine and two games built on it for Kiroween 2026: a timed temple escape and a detective case.">
+<title>Specter Engine | Sheldon Menezes</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sheldon Menezes"><meta property="og:title" content="Specter Engine | Sheldon Menezes"><meta property="og:description" content="A puzzle-game engine and two games built on it for Kiroween 2026: a timed temple escape and a detective case."><meta property="og:url" content="https://brightshadow.xyz/specter-engine.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Specter Engine | Sheldon Menezes"><meta name="twitter:description" content="A puzzle-game engine and two games built on it for Kiroween 2026: a timed temple escape and a detective case."><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:image" content="https://brightshadow.xyz/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sheldon Menezes logo, a white outlined spade on black"><meta name="twitter:image" content="https://brightshadow.xyz/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="base.css?v=35">
+<link rel="stylesheet" href="vercel.css?v=46">
+</head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<nav><div class="nav-inner"><button class="pk-hint" type="button" aria-label="Open command palette (Command or Control K)">⌘K</button><div class="nav-links"><a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="research.html">Research</a><a href="reviews.html">Reviews</a><a href="education.html">Education</a><details class="connect"><summary aria-label="Connect: LinkedIn and email">Connect</summary><span class="connect-pop"><a class="cp-item" href="https://www.linkedin.com/in/sheldon-menezes/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="cp-sub">in/sheldon-menezes</span></a><button class="cp-item cp-mail" type="button" data-copy="turingtestdummy1@gmail.com" aria-label="Copy email address">Email<span class="cp-sub">turingtestdummy1@gmail.com</span><span class="copied-ov" aria-hidden="true">Copied!</span></button></span></details><a class="gh-ico" href="https://github.com/BrightShadow0" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div></div></nav>
+<header class="hero wrap"><div><p class="kicker hero-in"><span>PROJECT · KIROWEEN 2026</span></p><h1 class="hero-in" style="--d:.08s">Specter <em>Engine</em></h1><p class="tagline hero-in" style="--d:.16s">One puzzle engine, two games: a timed temple escape and a detective case.</p><ul class="quick hero-in" style="--d:.24s"><li><a class="primary" href="https://brightshadow0.github.io/Kiroween-26-BrightShadow/" target="_blank" rel="noopener noreferrer">Live demo</a></li><li><a href="projects.html">Back to projects</a></li></ul></div></header>
+<main class="home wrap" id="main">
+<section><h2 class="label reveal">In plain English</h2>
+<p class="hero-in" style="max-width:40em">Specter Engine is a kit for making puzzle games like escape rooms and detective stories. You describe the rooms, items and clues in a plain file, and the engine turns that into a playable game.</p>
+<div class="xp"><ul>
+<li><strong>The two games:</strong> The Forgotten Temple is an 8-minute escape where wrong moves cost you time. Case Zero is a relaxed detective game with four locations, an evidence board and two possible endings.</li>
+<li><strong>The idea:</strong> the games contain no custom code. Everything about them, from rooms and puzzles to hints and endings, lives in a content file the engine reads.</li>
+<li><strong>Try your own:</strong> there is a playground page where anyone can paste or upload a game file, check it for mistakes and play it right away.</li>
+<li><strong>Made for a hackathon:</strong> built for Kiroween 2026 in the Skeleton Crew category, using Kiro.</li></ul></div></section>
+<section><h2 class="label reveal">Technical aspects</h2>
+<div class="xp"><ul>
+<li><strong>Layout:</strong> a Skeleton Crew submission with two self-contained apps in /forgotten-temple and /case-zero. Each has engine.js, renderer.js and schema.js, a game.html player, a game.json holding all content, a tests.js suite and per-room scene art.</li>
+<li><strong>Engine design:</strong> general puzzle progression driven by data. Rules, rooms, items, puzzles, hints and endings are all JSON that the engine interprets, with zero bespoke code per game.</li>
+<li><strong>Schema and validation:</strong> schema.js validates game files. The playground uses the same schema as the shipped games and reports clear, path-tagged errors without crashing on bad input.</li>
+<li><strong>Playground:</strong> playground.html takes pasted or uploaded JSON, optional per-room scene images, and launches a valid game in the page. sample-game.json is a working two-room template.</li>
+<li><strong>Tests:</strong> plain Node test suites: 72 tests for the temple and 67 for Case Zero. They include full playthroughs of both games through the engine's public API, to show the games never bypass the engine.</li>
+<li><strong>Hosting:</strong> fully static. Pages fetch their JSON, so they need HTTP rather than file://, and the live demo runs on GitHub Pages.</li>
+<li><strong>Built with Kiro:</strong> spec-driven development. The engine spec and expansion spec (requirements, design, tasks) live under /.kiro/specs, and the engine, content, tests and layout were produced and refined in Kiro CLI sessions from those specs.</li></ul></div>
+<p class="aside">This page is built from the project README and the repo layout.</p></section>
+</main>
+<footer><div class="wrap-wide foot-inner"><div class="foot-left"><a href="#top">&uarr; Top</a><a href="index.html">Home</a></div><span>&copy; 2026 Sheldon Menezes</span></div></footer>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="site.js?v=42" defer></script>
+</body>
+</html>
