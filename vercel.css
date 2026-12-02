@@ -212,3 +212,7 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 .mnav-ext a,.mnav-mail{color:var(--ink-dim);font-size:.95rem}
 }
 @media (prefers-reduced-motion:reduce){.mnav,.mnav-scrim{transition:none!important}}
+
+
+/* mobile: a two-button hero row gets two full-width buttons */
+@media (width<=640px){.quick li:first-child:nth-last-child(2)~li{grid-column:1/-1}}
