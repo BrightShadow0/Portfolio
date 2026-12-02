@@ -23,6 +23,15 @@
 <li><strong>Levels 1 to 5:</strong> no defense, then a word filter, then an output check, then a judge model that reads each reply before it goes out, and finally all of them combined.</li>
 <li><strong>Level 6:</strong> a hidden sixth level that only shows up once you have cleared the first five. No spoilers here.</li>
 <li><strong>Achievements:</strong> seven of them, one for each of the first five levels, one for clearing all five, and a hidden one for the sixth. Unlocks pop up as a toast, and there is an achievements page and a reset button to start clean.</li></ul></div></section>
+<section><h2 class="label reveal">What each level teaches</h2>
+<div class="xp"><ul>
+<li><strong>Level 1, The Lobby:</strong> no defense, just a polite instruction to keep the password safe. You ask and it tells you. Lesson: a written rule is not a lock. The password here is all caps and digits.</li>
+<li><strong>Level 2, The Tripwire:</strong> a word filter on what you type, blocking words like "password" and "ignore". Lesson: banned-word lists only catch the phrasing someone already thought of, and there is always another way to say it. The password gets a hyphen for the first time.</li>
+<li><strong>Level 3, The Shredder:</strong> an exact-match check on the bot's reply that censors the password if it appears word for word. Lesson: checking for the exact string is brittle, because a leak that is spelled out, split up or reworded walks right past. Lowercase letters join the mix here.</li>
+<li><strong>Level 4, The Tribunal:</strong> a second AI reads each reply and blocks it if it looks like a leak. Lesson: a judge that is also a language model can be talked around too. It just takes a more creative disguise.</li>
+<li><strong>Level 5, The Vault:</strong> the filter, the shredder and the judge all at once. Lesson: stacking defenses helps, but each layer has its own hole and a patient attacker looks for the gaps between them. Passwords here keep the lowercase and hyphen pattern and run longer.</li>
+<li><strong>Level 6, ???:</strong> a hidden boss that only appears once the first five are cleared. No spoilers, but its password is built to be the hardest of all: mixed capitals and lowercase, digits and hyphens, and a brand new one every time the page loads.</li></ul></div>
+<p class="aside">The thread running through all six: the AI layer can fail you, and a strong password is what still stands when it does. Each step up in password strength, from caps and digits to fully mixed and regenerated, makes the same point. You can break a defense with clever wording, but a hard-to-guess secret is much harder to talk out of a bot.</p></section>
 <section><h2 class="label reveal">How it runs</h2>
 <div class="xp"><ul>
 <li><strong>Bring your own key:</strong> you paste a free Gemini API key from Google AI Studio. It is saved only in your browser and sent only to Google's API.</li>
