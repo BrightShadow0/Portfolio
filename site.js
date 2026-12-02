@@ -100,3 +100,38 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)f.classList.add('play')})},{threshold:.3}).observe(f)})();
 /* platform-aware palette hint: ⌘K on Apple, Ctrl K elsewhere */
 (function(){var apple=/Mac|iPhone|iPad|iPod/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent);document.querySelectorAll('.pk-hint').forEach(function(b){b.textContent=apple?'\u2318K':'Ctrl K';b.setAttribute('aria-label','Open command palette ('+(apple?'Command':'Control')+' K)')})})();
+
+
+/* mobile nav: hamburger on the left opens an overlapping drawer */
+(function(){
+var nav=document.querySelector('body>nav .nav-links'),inner=document.querySelector('body>nav .nav-inner');
+if(!nav||!inner)return;
+var mq=window.matchMedia('(max-width:700px)');
+var btn=document.createElement('button');btn.type='button';btn.className='mnav-btn';
+btn.setAttribute('aria-label','Open menu');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','mnav');
+btn.innerHTML='<span></span><span></span><span></span>';
+inner.insertBefore(btn,inner.firstChild);
+var scrim=document.createElement('div');scrim.className='mnav-scrim';
+var dr=document.createElement('aside');dr.id='mnav';dr.className='mnav';dr.setAttribute('aria-label','Menu');dr.setAttribute('aria-hidden','true');
+var h='<div class="mnav-head"><span>Menu</span><button type="button" class="mnav-x" aria-label="Close menu">&times;</button></div><div class="mnav-list">';
+nav.querySelectorAll(':scope>a:not(.gh-ico)').forEach(function(a){
+h+='<a href="'+a.getAttribute('href')+'"'+(a.hasAttribute('aria-current')?' aria-current="page"':'')+'>'+a.textContent+'</a>';});
+h+='</div><div class="mnav-sep"></div><div class="mnav-list mnav-ext">';
+var li=nav.querySelector('.connect-pop a[href*="linkedin"]'),gh=nav.querySelector('a.gh-ico'),mail=nav.querySelector('[data-copy]');
+if(li)h+='<a href="'+li.href+'" target="_blank" rel="noopener noreferrer">LinkedIn</a>';
+if(mail)h+='<button type="button" class="mnav-mail" data-mail="'+mail.getAttribute('data-copy')+'">Email<span>'+mail.getAttribute('data-copy')+'</span></button>';
+if(gh)h+='<a href="'+gh.href+'" target="_blank" rel="noopener noreferrer">GitHub</a>';
+h+='</div>';
+dr.innerHTML=h;document.body.appendChild(scrim);document.body.appendChild(dr);
+function set(o){document.documentElement.classList.toggle('mnav-open',o);btn.setAttribute('aria-expanded',o?'true':'false');dr.setAttribute('aria-hidden',o?'false':'true');
+if(o){dr.querySelector('.mnav-x').focus()}else{btn.focus({preventScroll:true})}}
+function isOpen(){return document.documentElement.classList.contains('mnav-open')}
+btn.addEventListener('click',function(){set(!isOpen())});
+scrim.addEventListener('click',function(){set(false)});
+dr.querySelector('.mnav-x').addEventListener('click',function(){set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen())set(false)});
+(mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(function(){if(!mq.matches&&isOpen())set(false)});
+var m=dr.querySelector('.mnav-mail');
+if(m)m.addEventListener('click',function(){var t=m.getAttribute('data-mail');try{navigator.clipboard.writeText(t)}catch(e){}
+m.classList.add('copied');setTimeout(function(){m.classList.remove('copied')},1400)});
+})();
