@@ -35,6 +35,7 @@
 <p class="aside">The thread running through all six: the AI layer can fail you, and a strong password is what still stands when it does. Each step up in password strength, from caps and digits to fully mixed and regenerated, makes the same point. You can break a defense with clever wording, but a hard-to-guess secret is much harder to talk out of a bot.</p></section>
 <section><h2 class="label reveal">Technical aspects</h2>
 <div class="xp"><ul>
+<li><strong>Where it started:</strong> a terminal chatbot in Python using the <code>google-genai</code> library, with the banned-word filter and a judge that checked each reply. The web game is a port of those ideas into the browser plus levels, win detection and progression.</li>
 <li><strong>Shape of the app:</strong> a static single-page site in plain HTML, CSS and vanilla JavaScript. There is no framework, no build step and no backend. One script (about 640 lines) holds the levels, the defenses, the views and the game state, and it uses hash routes like <code>#/play</code> and <code>#/level/3</code>. It is hosted on Vercel.</li>
 <li><strong>Talking to the model:</strong> the browser calls the Gemini REST <code>generateContent</code> endpoint directly with <code>fetch</code>, using a Flash-Lite model. Each level's hidden instructions go in as the system instruction and the conversation history is sent on every turn. Requests time out after 25 seconds, and rate-limit (429) responses get a plain-language message instead of a raw error.</li>
 <li><strong>Bring your own key:</strong> there is no server to hold a key, so the player pastes a free Google AI Studio key. It lives in <code>localStorage</code> and is only ever sent to Google's API. That is also why the project can honestly say it runs zero servers.</li>
@@ -44,7 +45,7 @@
 <li><strong>Win detection:</strong> deliberately looser than the output check. Both sides are reduced to uppercase letters and digits, and the reply is checked forwards and backwards, so a leak that is spaced out, punctuated or reversed still counts as a win.</li>
 <li><strong>Secrets and the cheating caveat:</strong> secrets for the first five levels are fixed strings in the shipped source, so anyone can read them there. The code says so, and treats it as cheating that is also kind of the point. The hidden level's secret is not fixed. It is generated on each page load with <code>crypto.getRandomValues</code>.</li>
 <li><strong>State:</strong> cleared levels and achievements are saved in <code>localStorage</code>, with a reset that wipes progress but keeps the key. Unlocks show as toasts.</li>
-<li><strong>Where it started:</strong> a terminal chatbot in Python using the <code>google-genai</code> library, with the banned-word filter and a judge that checked each reply. The web game is a port of those ideas into the browser plus levels, win detection and progression.</li></ul></div>
+</ul></div>
 <p class="aside">Everything runs client-side, so it is a teaching toy, not a secure system. Built in a day, so expect rough edges.</p></section>
 </main>
 <footer><div class="wrap-wide foot-inner"><div class="foot-left"><a href="#top">&uarr; Top</a><a href="index.html">Home</a></div><span>&copy; 2026 Sheldon Menezes</span></div></footer>
