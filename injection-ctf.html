@@ -46,7 +46,7 @@
 <li><strong>Secrets and the cheating caveat:</strong> secrets for the first five levels are fixed strings in the shipped source, so anyone can read them there. The code says so, and treats it as cheating that is also kind of the point. The hidden level's secret is not fixed. It is generated on each page load with <code>crypto.getRandomValues</code>.</li>
 <li><strong>State:</strong> cleared levels and achievements are saved in <code>localStorage</code>, with a reset that wipes progress but keeps the key. Unlocks show as toasts.</li>
 </ul></div>
-<p class="aside">Everything runs client-side, so it is a teaching toy, not a secure system. Built in a day, so expect rough edges.</p></section>
+</section>
 </main>
 <footer><div class="wrap-wide foot-inner"><div class="foot-left"><a href="#top">&uarr; Top</a><a href="index.html">Home</a></div><span>&copy; 2026 Sheldon Menezes</span></div></footer>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
