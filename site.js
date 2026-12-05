@@ -82,7 +82,7 @@ document.querySelectorAll('.pk-hint').forEach(function(b){b.addEventListener('cl
 (function(){var box=document.getElementById('gh-list');if(!box)return;var sec=document.getElementById('gh');
 function rel(iso){var d=(Date.now()-new Date(iso).getTime())/864e5;return d<1?'today':d<2?'1d ago':d<31?Math.floor(d)+'d ago':Math.floor(d/30)+'mo ago'}
 function render(repos){box.innerHTML='';repos.forEach(function(r){
-var a=document.createElement('a');a.className='gh-item';a.href='https://github.com/BrightShadow0';a.target='_blank';a.rel='noopener noreferrer';
+var a=document.createElement('a');a.className='gh-item';a.href=r.html_url;a.target='_blank';a.rel='noopener noreferrer';
 var left=document.createElement('span');var nm=document.createElement('span');nm.className='gh-name';nm.textContent=r.name;
 var ds=document.createElement('span');ds.className='gh-desc';ds.textContent=r.description||'';
 var meta=document.createElement('span');meta.className='gh-meta';meta.textContent=(r.language?r.language+' · ':'')+rel(r.pushed_at);
