@@ -49,7 +49,7 @@ html.playing [data-b].on{opacity:1;transition:opacity .22s ease}
 #hud.gone{opacity:0}
 html.nocursor,html.nocursor *{cursor:none!important}
 html:not(.playing) #hud{display:none}
-.qbtn{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:65;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 15px/1 ui-monospace,monospace;color:#8a8a8a;background:rgba(8,8,10,.72);border:1px solid #2b2b2b;text-decoration:none;backdrop-filter:blur(6px);transition:color .18s,border-color .18s}
+.qbtn{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:65;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 15px/1 ui-monospace,monospace;color:#8a8a8a;background:rgba(8,8,10,.72);border:1px solid #2b2b2b;text-decoration:none;backdrop-filter:blur(6px);transition:color .18s,border-color .18s}
 .qbtn:hover,.qbtn:focus-visible{color:#9ad6dd;border-color:#9ad6dd}
 html.playing .qbtn{display:none}
 html.done .qbtn{display:none}
@@ -58,7 +58,7 @@ html.playing vercel-live-feedback{display:none!important}
 .veil{position:fixed;inset:0;background:#000;z-index:66;opacity:0;transition:opacity .28s ease;pointer-events:none}
 .veil.on{opacity:1}
 .veil.out{opacity:0;transition:opacity .45s ease}
-@media (max-width:640px){.qbtn{top:auto;bottom:16px;right:12px;width:34px;height:34px}}
+@media (max-width:640px){.qbtn{left:auto;top:auto;bottom:16px;right:12px;width:34px;height:34px}}
 </style>
 </head>
 <body id="top" class="home-order">
