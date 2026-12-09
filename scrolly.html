@@ -237,9 +237,9 @@ function buildBlock(b){
   if(b.promise)return b.promise;
   return b.promise=(async function(){
     var at=function(it){var r=rectOf(it.el);return{x:r.x,y:r.y}};
-    var p1=[];for(var i=0;i<b.items.length;i++){(function(it){p1.push(dispatch(function(a){return wireJob(a,it)},at(it)))})(b.items[i]);await wait(42)}
+    var p1=[];for(var i=0;i<b.items.length;i++){(function(it){var rr=rectOf(it.el);if(rr.w<14||rr.h<5){it.skip=true;it.el.classList.add("on");done++;hudCount();it.finish();return;}p1.push(dispatch(function(a){return wireJob(a,it)},at(it)))})(b.items[i]);await wait(42)}
     await Promise.all(p1);await wait(240);
-    var p2=[];for(var j=0;j<b.items.length;j++){(function(it){p2.push(dispatch(function(a){return resolveJob(a,it)},at(it)))})(b.items[j]);await wait(64)}
+    var p2=[];for(var j=0;j<b.items.length;j++){(function(it){if(it.skip)return;p2.push(dispatch(function(a){return resolveJob(a,it)},at(it)))})(b.items[j]);await wait(64)}
     await Promise.all(p2);b.fin=true;
     if(heroBlocks.every(function(x){return x.fin}))ensurePick();
   })();
