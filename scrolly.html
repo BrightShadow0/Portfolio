@@ -53,7 +53,8 @@ html:not(.playing) #hud{display:none}
 .qbtn:hover,.qbtn:focus-visible{color:#9ad6dd;border-color:#9ad6dd}
 html.playing .qbtn{display:none}
 html.done .qbtn{display:none}
-html.playing nav,html.playing footer,html.playing .skip{opacity:0;pointer-events:none;transition:opacity .3s ease}
+html.playing nav,html.playing footer,html.playing .skip,html.playing aside.mnav,html.playing .mnav-scrim,html.playing .to-top{opacity:0;pointer-events:none;transition:opacity .3s ease}
+html.playing vercel-live-feedback{display:none!important}
 .veil{position:fixed;inset:0;background:#000;z-index:66;opacity:0;transition:opacity .28s ease;pointer-events:none}
 .veil.on{opacity:1}
 .veil.out{opacity:0;transition:opacity .45s ease}
@@ -190,7 +191,7 @@ function wireJob(a,it){
     var w=it.wire=mkWire(r),dim=w.lastChild,sx=a.x,sy=a.y;
     return tween(clamp(150+Math.hypot(r.w,r.h)*.3,190,560),function(k){
       var e=ease(k);a.x=sx+r.w*e;a.y=sy+r.h*e;
-      w.style.width=r.w*e+"px";w.style.height=r.h*e+"px";dim.textContent=Math.round(r.w*e)+" × "+Math.round(r.h*e);
+      w.style.width=r.w*e+"px";w.style.height=r.h*e+"px";var cw=Math.round(r.w*e);dim.textContent=cw>6?cw+" × "+Math.round(r.h*e):"";
     }).then(function(){a.mode("arrow")});
   });
 }
@@ -296,7 +297,6 @@ async function tour(){
     }
     i=j+1;
   }
-  if(scrollY<maxScroll()-60)await scrollToY(maxScroll(),1300,my);
   finish(false);
 }
 
