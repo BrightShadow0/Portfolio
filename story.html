@@ -21,6 +21,7 @@
  background:radial-gradient(circle,rgb(170 170 170 / .10) 0,rgb(170 170 170 / .04) 32%,transparent 58%);
  opacity:calc(.45 + var(--lvl,.34) * .55)}
 body.mark-white .mark-orbit::before{background:radial-gradient(circle,rgb(231 153 147 / .20) 0,rgb(205 170 200 / .07) 32%,transparent 58%)}
+body.mark-white .mark-orbit::after{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;pointer-events:none;transform:translateY(-65px);background:radial-gradient(circle,rgb(231 153 147 / .42) 0,rgb(231 153 147 / .16) 38%,transparent 68%);filter:blur(4px);opacity:calc(.6 + var(--lvl,.34) * .4)}
 body.flat .mark-orbit::before{left:92.5px;top:92.5px}
 .mark::before,.mark::after{--lit:conic-gradient(from calc(var(--ang,0) * 1deg - 62deg),transparent 0deg,transparent 8deg,rgba(0,0,0,.55) 14deg,#000 30deg,#000 92deg,rgba(0,0,0,.55) 108deg,transparent 114deg,transparent 122deg)}
 .mark-orbit{--lit-w:conic-gradient(from calc(var(--ang,0) * 1deg - 62deg),transparent 0deg,transparent 8deg,rgba(0,0,0,.55) 14deg,#000 30deg,#000 92deg,rgba(0,0,0,.55) 108deg,transparent 114deg,transparent 122deg)}
@@ -631,4 +632,5 @@ wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
 </script>
 </body>
 </html>
+
 
