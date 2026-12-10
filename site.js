@@ -90,7 +90,7 @@ left.appendChild(nm);left.appendChild(ds);a.appendChild(left);a.appendChild(meta
 var KEY='gh-repos-v3';
 try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Date.now()-c.t<36e5){render(c.d);return}}catch(e){}
 function j(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
-Promise.all([j('https://api.github.com/users/BrightShadow0/repos?sort=pushed&per_page=6'),j('https://api.github.com/repos/BrightShadow0/WINDLAB').catch(function(){return null})]).then(function(a){var top=a[0].filter(function(r){return r.name.toLowerCase()!=='brightshadow0'}).slice(0,3),w=a[1];
+Promise.all([j('https://api.github.com/users/BrightShadow0/repos?sort=pushed&per_page=3'),j('https://api.github.com/repos/BrightShadow0/WINDLAB').catch(function(){return null})]).then(function(a){var top=a[0].filter(function(r){return r.name.toLowerCase()!=='brightshadow0'}).slice(0,3),w=a[1];
 if(w&&!top.some(function(r){return r.name===w.name})){w.description='Interactive 3D wind-turbine simulator';top.push(w)}
 render(top);try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:top}))}catch(e){}}).catch(function(){if(sec)sec.style.display='none'})})();
 
