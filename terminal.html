@@ -46,7 +46,7 @@ main{flex:1;display:flex;min-height:0}
 @media (max-width:640px){
 .nav-inner{padding:12px 16px;gap:10px}
 .nav-links{margin-left:auto}
-.nav-links a:not(.story-toggle){display:none}
+.nav-links a{display:none}
 .nav-links a{font-size:.76rem}
 .tmode-body{font-size:.78rem;padding:14px 14px 6px}
 .tmode-row{padding:8px 14px 14px}
@@ -83,7 +83,7 @@ function copyMail(){try{if(navigator.clipboard&&navigator.clipboard.writeText){n
 var MAIL='turingtestdummy1@gmail.com';
 var LI='https://www.linkedin.com/in/sheldon-menezes/',GH='https://github.com/BrightShadow0';
 var CMDS={
-help:function(){lines(['Available commands:','  about       who I am','  projects    things I have built and am building','  research    the ICDEC 2026 paper','  reviews     advisory work: website reviews','  education   where I study and what I run','  contact     email and socials','  socials     LinkedIn and GitHub','  story       switch to story mode','  classic     back to the classic site','  clear       wipe the screen'])},
+help:function(){lines(['Available commands:','  about       who I am','  projects    things I have built and am building','  research    the ICDEC 2026 paper','  reviews     advisory work: website reviews','  education   where I study and what I run','  contact     email and socials','  socials     LinkedIn and GitHub','  classic     back to the classic site','  clear       wipe the screen'])},
 whoami:function(){line('Sheldon Menezes - computer engineering student in Mumbai. Builds web apps; researches how security failures travel through multi-agent LLM pipelines.')},
 about:function(){lines(['Sheldon Menezes, computer engineering student in Mumbai.','Builds small web apps and interactive sites. Researches how security failures travel through multi-agent LLM pipelines.','Off the keyboard: video editing, football and badminton.'])},
 projects:function(){lines(['LifeFlow - a personal workspace for planning tasks and notes. HTML/CSS/JS.','  https://brightshadow0.github.io/LifeFlow/','WINDLAB - interactive 3D wind-turbine simulator: conventional, whale-tubercle and vertical-axis designs compared. Three.js.','  https://brightshadow0.github.io/WINDLAB/','AI playground - two prompt-injection projects: Injection CTF (playable) and Prompt Injection Playground (playable).','TCREI prompting workshop kit - teachable AI workshop package. Playable.','Type "classic" and head to Projects for the full page.'])},
@@ -92,7 +92,6 @@ research:function(){lines(['Locating the Break (ICDEC 2026)','Security-specific 
 education:function(){lines(['SVKM\'s NMIMS MPSTME, Mumbai - MBA Tech, Computer Engineering (first year).','ACM MPSTME - Research and Development executive.','CSI MPSTME - Research and Development head.'])},
 contact:function(){line('Email: '+MAIL+copyMail());html('LinkedIn: <a href="'+LI+'" target="_blank" rel="noopener noreferrer">in/sheldon-menezes</a>');html('GitHub: <a href="'+GH+'" target="_blank" rel="noopener noreferrer">@BrightShadow0</a>')},
 socials:function(){html('LinkedIn: <a href="'+LI+'" target="_blank" rel="noopener noreferrer">linkedin.com/in/sheldon-menezes</a>');html('GitHub: <a href="'+GH+'" target="_blank" rel="noopener noreferrer">github.com/BrightShadow0</a>');line('Email: '+MAIL)},
-story:function(){go('story.html')},
 classic:function(){go('index.html')},
 exit:function(){go('index.html')},
 ls:function(){line('about.txt  projects.txt  research.txt  reviews.txt  education.txt  contact.txt')},
@@ -111,3 +110,4 @@ inp.focus();
 </script>
 </body>
 </html>
+
