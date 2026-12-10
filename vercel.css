@@ -30,7 +30,6 @@ body.home-order header.hero h1{order:1;margin-bottom:18px}
 body.home-order header.hero .kicker{order:2;margin-bottom:0}
 @media (prefers-reduced-motion:reduce){.hero-in,.vr{animation:none;transition:none;opacity:1;transform:none;filter:none}}
 .hero h1 .sur{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:#fff;color:#fff;filter:none}
-/* scrollytelling mode entry */
 /* events nested under a committee */
 .sub{margin:4px 0 12px 6px;padding-left:20px;border-left:1px solid #ffffff1f}
 .sub .xp-head{padding-top:14px}
@@ -105,8 +104,8 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 /* 3. cascade reveals: per-item delay set by site.js (--vd) */
 .vr{transition-delay:var(--vd,0s)}
 /* 4. sliding underline */
-.nav-links a:not(.gh-ico):not(.story-toggle):not(.pk-hint){text-decoration:none!important;background-image:linear-gradient(var(--accent),var(--accent));background-size:0 1px;background-repeat:no-repeat;background-position:0 96%;transition:background-size .28s,color .15s}
-.nav-links a:not(.gh-ico):not(.story-toggle):not(.pk-hint):hover{background-size:100% 1px}
+.nav-links a:not(.gh-ico):not(.pk-hint){text-decoration:none!important;background-image:linear-gradient(var(--accent),var(--accent));background-size:0 1px;background-repeat:no-repeat;background-position:0 96%;transition:background-size .28s,color .15s}
+.nav-links a:not(.gh-ico):not(.pk-hint):hover{background-size:100% 1px}
 .nav-links a[aria-current]{text-decoration:none!important;background-size:100% 1px}
 .xp a,.aside a,.campus a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s,color .2s}
 .xp a:hover,.aside a:hover,.campus a:hover{background-size:100% 1px;color:var(--accent)}
@@ -216,3 +215,4 @@ button.cp-item{background:none;border:0;font:inherit;cursor:pointer;width:100%}
 
 /* mobile: a two-button hero row gets two full-width buttons */
 @media (width<=640px){.quick li:first-child:nth-last-child(2)~li{grid-column:1/-1}}
+
