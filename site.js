@@ -43,7 +43,6 @@ var items=[
 {t:'Research',k:'page',u:'research.html'},
 {t:'Education',k:'page',u:'education.html'},
 {t:'Coursework',k:'page',u:'course-projects.html'},
-{t:'Story mode',k:'page',u:'story.html'},
 {t:'Terminal mode',k:'page',u:'terminal.html'},
 {t:'Copy email',k:'action'},
 {t:'LinkedIn',k:'link',u:'https://www.linkedin.com/in/sheldon-menezes/'},
@@ -135,4 +134,5 @@ var m=dr.querySelector('.mnav-mail');
 if(m)m.addEventListener('click',function(){var t=m.getAttribute('data-mail');try{navigator.clipboard.writeText(t)}catch(e){}
 m.classList.add('copied');setTimeout(function(){m.classList.remove('copied')},1400)});
 })();
+
 
