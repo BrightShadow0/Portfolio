@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Design system layer — the portfolio's Vercel language, written down.
+   Spec: DESIGN.md (adapted from the Vercel analysis in VoltAgent/awesome-design-md).
+   Loaded after base.css and vercel.css so it wins the cascade.
+   Rules here are tokens, type, states and depth only. No layout rewrites.
+   ========================================================================== */
+
+:root{
+  color-scheme:dark;
+
+  /* surfaces */
+  --canvas:#000;
+  --canvas-elevated:#0a0a0a;
+  --canvas-soft:#060606;
+
+  /* text ladder: ink -> body -> mute -> faint */
+  --ink:#fafafa;
+  --body:#a1a1aa;
+  --mute:#8a8a93;
+  --faint:#6b6b73;
+
+  /* borders */
+  --hairline:#ffffff17;
+  --hairline-soft:#ffffff0d;
+  --hairline-strong:#ffffff2e;
+
+  /* accent (the only colour on the page, kept from the site) */
+  --accent:#9ad6dd;
+  --accent-soft:#9ad6dd1f;
+
+  /* radii: 6 for chrome, 12/16 for cards, pill for CTAs */
+  --r-sm:6px;
+  --r-md:12px;
+  --r-lg:16px;
+  --r-pill:100px;
+
+  /* spacing, 4px base */
+  --sp-xxs:4px;--sp-xs:8px;--sp-sm:12px;--sp-md:16px;
+  --sp-lg:24px;--sp-xl:32px;--sp-2xl:40px;--sp-3xl:64px;
+  --sp-4xl:96px;--sp-section:128px;
+
+  /* depth: hairline first, shadow only when a surface floats */
+  --shadow-1:0 1px 1px #00000059;
+  --shadow-2:0 2px 2px #00000059,0 8px 16px -4px #00000080;
+  --shadow-3:0 4px 8px #00000073,0 24px 64px -12px #000000b3;
+
+  /* motion */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur:160ms;
+}
+
+/* ---------- base ---------- */
+
+body{background:var(--canvas);color:var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--accent-soft);color:var(--ink)}
+
+/* ---------- type ---------- */
+
+/* display: weight 600, tight negative tracking. 900 was never in the language. */
+.hero h1{font-weight:600;letter-spacing:-.055em;line-height:.94;color:var(--ink)}
+.page-head h1,.post-head h1{font-weight:600;letter-spacing:-.045em;line-height:.98}
+h1.title{font-weight:600;letter-spacing:-.04em}
+.featured h2,.prose h2,.card h3,.row-lg .name,.xp-head h3{font-weight:600}
+.prose h3{font-weight:600}
+
+/* body copy sits one step down from ink so headings carry the page */
+main p,.prose>p,.prose li,.page-head .tagline,.page-head .intro,.aside,.row-lg .desc,.card-excerpt,.featured .excerpt,.xp,.xp li,.finding{color:var(--body)}
+.prose .lead{color:var(--body)}
+strong,b{color:var(--ink);font-weight:600}
+main p,.prose>p{line-height:1.62}
+.prose strong{color:var(--ink);font-weight:600}
+
+/* mono eyebrows: one size, one weight, one tracking */
+.label,.list-label,.kicker,.grp,.xp-head .role,.card-tag,.featured .flag{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.label:before{color:var(--accent)}
+.kicker{letter-spacing:.18em}
+.xp-head .role,.card-tag,.featured .flag{font-size:.6875rem}
+
+/* ---------- chrome: nav, chip, buttons ---------- */
+
+.nav-links a:not(.gh-ico){font-size:.875rem;font-weight:500;color:var(--body);padding:6px 10px;border-radius:var(--r-pill)}
+.nav-links a:not(.gh-ico):hover{color:var(--ink)}
+.nav-links a[aria-current]{color:var(--ink)}
+.connect>summary{font-size:.875rem;font-weight:500;color:var(--body);padding:6px 10px;border-radius:var(--r-pill)}
+.connect>summary:hover,.connect[open]>summary{color:var(--ink)}
+
+/* the palette chip is a 6px square control, sized for both "Ctrl K" and "⌘K" */
+.pk-hint{font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.04em;line-height:1;color:var(--mute);background:var(--canvas-elevated);border:1px solid var(--hairline);border-radius:var(--r-sm);height:26px;min-width:56px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:color var(--dur),border-color var(--dur),background var(--dur)}
+.pk-hint:hover{color:var(--ink);border-color:var(--hairline-strong);background:#101010}
+
+/* CTAs: marketing pill. primary is a solid light fill, secondary is a hairline pill. */
+.quick a,.cta-btn{border-radius:var(--r-pill);border:1px solid var(--hairline-strong);background:var(--canvas-elevated);color:var(--ink);font-size:.875rem;font-weight:500;letter-spacing:-.005em;padding:.6rem 1.1rem;transition:background var(--dur),border-color var(--dur),color var(--dur),transform var(--dur)}
+.quick a:hover,.quick a:focus-visible,.cta-btn:hover{background:#ffffff12;border-color:#ffffff3d;color:var(--ink)}
+.quick a.primary,.cta-btn.primary{background:var(--ink);border-color:var(--ink);color:#000}
+.quick a.primary:hover,.quick a.primary:focus-visible,.cta-btn.primary:hover{background:#e4e4e4;border-color:#e4e4e4;color:#000}
+.quick a:active,.cta-btn:active{transform:scale(.985)}
+.btn{font-weight:500}
+.btn.primary{background:var(--ink);border:1px solid var(--ink);color:#000}
+.btn.primary:hover{background:#e4e4e4;border-color:#e4e4e4;color:#000}
+.btn.ghost{border:1px solid var(--hairline-strong);color:var(--ink);background:var(--canvas-elevated)}
+.btn.ghost:hover{background:#ffffff12;border-color:#ffffff3d;color:var(--ink)}
+
+/* ---------- surfaces ---------- */
+
+.card,.gh-item,.pipe-c{border-radius:var(--r-md);border-color:var(--hairline);background:var(--canvas-elevated)}
+.featured{border-radius:var(--r-lg);border-color:var(--hairline)}
+.card:hover,.gh-item:hover,.featured:hover{border-color:var(--hairline-strong);box-shadow:var(--shadow-1)}
+.card:hover{transform:translateY(-2px)}
+.row-lg .name{letter-spacing:-.025em}
+/* row and card names are headings, so they stay at the ink tier */
+.row-lg .name,.row .org,.card h3,.featured h2,.gh-item .gh-name{color:var(--ink)}
+.row:hover{background:#ffffff08}
+
+/* floating surfaces get the layered whisper shadow, not a single heavy drop */
+.connect-pop,.pk,.mnav{box-shadow:var(--shadow-3);border-color:var(--hairline)}
+.row-lg .prev img{box-shadow:var(--shadow-3)}
+
+/* ---------- footer, focus, motion ---------- */
+
+footer{border-top-color:var(--hairline)}
+.foot-inner{color:var(--mute);letter-spacing:.04em}
+.foot-inner a{color:var(--mute)}
+.foot-inner a:hover{color:var(--accent)}
+
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .quick a,.cta-btn,.card,.gh-item,.featured,.pk-hint{transition:none}
+}
+
+/* ---------- responsive type ---------- */
+
+@media (max-width:640px){
+  .hero h1{font-size:clamp(2.6rem,11.5vw,3.6rem);letter-spacing:-.05em}
+  .page-head h1{font-size:clamp(2.15rem,9vw,3rem);letter-spacing:-.04em}
+  .quick a{padding:.7rem 1rem}
+  .label,.list-label,.kicker{font-size:.7rem}
+}
