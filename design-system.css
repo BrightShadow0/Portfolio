@@ -166,6 +166,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .nf-links a:hover,.nf-links a:focus-visible{background:#ffffff12;border-color:#ffffff3d}
 .nf-links a.primary{background:var(--ink);border-color:var(--ink);color:#000}
 .nf-links a.primary:hover,.nf-links a.primary:focus-visible{background:#e4e4e4;border-color:#e4e4e4}
+@media (max-width:480px){
+  .nf-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:21rem}
+  .nf-links a{text-align:center;padding:.7rem 1rem}
+}
 .nf-mail{margin-top:22px;font-size:.82rem;color:var(--mute)}
 .nf-mail a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--hairline-strong);padding-bottom:1px}
 .nf-mail a:hover,.nf-mail a:focus-visible{color:var(--accent);border-color:var(--accent)}
@@ -190,7 +194,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   main.home>section{padding:18px 0 6px;break-inside:auto}
   header.hero{min-height:0;padding:0 0 10px;display:block}
   .hero h1{font-size:2.1rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:10px;color:#111}
-  .hero h1 em{color:#111}
+  .hero h1 em,.hero h1 span,.hero h1 .sur{color:#111!important;-webkit-text-fill-color:#111!important}
   .kicker{color:#555;margin-bottom:8px;font-size:.62rem}
   .kicker span{border:0;padding:0;background:none}
   .tagline{font-size:1rem;max-width:38em;margin-bottom:12px;color:#333}
