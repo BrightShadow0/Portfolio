@@ -1,11 +1,7 @@
 /* Vercel-style override layer */
-:root{--bg:#000;--bg-lift:#0a0a0a;--hairline:#ffffff17;--pill-border:#ffffff2e;--nav-bg:#000000a6;--accent:#9ad6dd;--ink:#fafafa;--ink-dim:#a1a1aa;--ink-faint:#8a8a93;--bg-lift:#0a0a0a;--code-bg:#07090a;--grain-opacity:0}
+:root{--bg:#000;--bg-lift:#0a0a0a;--hairline:#ffffff17;--pill-border:#ffffff2e;--nav-bg:#000000a6;--accent:#9ad6dd;--ink:#fafafa;--ink-dim:#a1a1aa;--ink-faint:#8a8a93;--bg-lift:#0a0a0a;--code-bg:#07090a;--grain-opacity:.05}
 body{background:#000;letter-spacing:-.011em}
-body:after{display:none}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(60% 45% at 50% -8%,#9ad6dd24,transparent 70%),
- linear-gradient(#ffffff08 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/72px 72px;
- -webkit-mask-image:radial-gradient(80% 60% at 50% 0,#000 20%,transparent 80%);mask-image:radial-gradient(80% 60% at 50% 0,#000 20%,transparent 80%)}
+/* page texture is the grain layer from base.css; no grid, no glow */
 .hero h1{letter-spacing:-.05em;font-weight:700;color:#fff}
 .hero h1 em{-webkit-text-fill-color:var(--accent);color:var(--accent)}
 .kicker{display:inline-block}
