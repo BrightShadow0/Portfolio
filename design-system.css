@@ -136,3 +136,85 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   .quick a{padding:.7rem 1rem}
   .label,.list-label,.kicker{font-size:.7rem}
 }
+
+/* ==========================================================================
+   Website-features pass (2026-12-30): utilities, loading placeholder, 404, print.
+   ========================================================================== */
+
+/* visually hidden but readable by screen readers (also used by terminal.html's h1) */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- loading placeholder: GitHub section ---------- */
+/* three shimmer rows stand in for the repo list while the API answers,
+   so the section never looks frozen or empty on a slow connection. */
+.gh-skel{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.gh-skel-row{display:block;height:66px;border:1px solid var(--hairline);border-radius:var(--r-md);
+  background:linear-gradient(100deg,#0a0a0a 0%,#131313 45%,#0a0a0a 90%);background-size:220% 100%;
+  animation:ghShimmer 1.5s linear infinite}
+@keyframes ghShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.gh-skel-row{animation:none;background:#0a0a0a}}
+
+/* ---------- 404 page ---------- */
+/* base.css ships .nf-* but sizes the title with a clamp whose max is below its
+   min, so it renders at 1.5rem. Correct it here and set the page rhythm. */
+.nf{padding:0 24px;min-height:100svh;justify-content:center}
+.nf-code{margin-bottom:14px}
+.nf-title{font-size:clamp(2rem,7vw,3.4rem);letter-spacing:-.04em;line-height:1.02;color:var(--ink);font-weight:600;max-width:20em}
+.nf-sub{font-size:1rem;line-height:1.62;max-width:34em;margin:18px auto 0}
+.nf-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.nf-links a{font-size:.875rem;font-weight:500;padding:.6rem 1.1rem;border-radius:var(--r-pill);border:1px solid var(--hairline-strong);background:var(--canvas-elevated);color:var(--ink);text-decoration:none;transition:background var(--dur),border-color var(--dur)}
+.nf-links a:hover,.nf-links a:focus-visible{background:#ffffff12;border-color:#ffffff3d}
+.nf-links a.primary{background:var(--ink);border-color:var(--ink);color:#000}
+.nf-links a.primary:hover,.nf-links a.primary:focus-visible{background:#e4e4e4;border-color:#e4e4e4}
+@media (max-width:480px){
+  .nf-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:21rem}
+  .nf-links a{text-align:center;padding:.7rem 1rem}
+}
+.nf-mail{margin-top:22px;font-size:.82rem;color:var(--mute)}
+.nf-mail a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--hairline-strong);padding-bottom:1px}
+.nf-mail a:hover,.nf-mail a:focus-visible{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- print ---------- */
+/* pages printed or saved as PDF come out on white with dark text, without the
+   nav, the palette, the back-to-top pill or the CTA rows, and with the real
+   address of every outbound link. */
+@media print{
+  :root{
+    color-scheme:light;
+    --canvas:#fff;--canvas-elevated:#fff;--canvas-soft:#fff;
+    --ink:#111;--body:#333;--mute:#555;--faint:#666;
+    --hairline:#d4d4d4;--hairline-soft:#e6e6e6;--hairline-strong:#bbb;
+    --accent:#0f6b74;--accent-soft:#e6f2f3;
+    --bg:#fff;--bg-lift:#fff;--ink-dim:#333;--ink-faint:#555;--pill-border:#bbb;--code-bg:#f4f4f4;
+  }
+  html,body{background:#fff!important;color:#111!important}
+  body:before,body:after{display:none!important}
+  body>nav,.pk-hint,.pk-wrap,.to-top,.mnav,.mnav-btn,.mnav-scrim,.skip,.progress,
+  footer .foot-left,footer .wrap-wide>span,.gh-loading,.gh-skel{display:none!important}
+  main.home>section{padding:18px 0 6px;break-inside:auto}
+  header.hero{min-height:0;padding:0 0 10px;display:block}
+  .hero h1{font-size:2.1rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:10px;color:#111}
+  .hero h1 em,.hero h1 span,.hero h1 .sur{color:#111!important;-webkit-text-fill-color:#111!important}
+  .kicker{color:#555;margin-bottom:8px;font-size:.62rem}
+  .kicker span{border:0;padding:0;background:none}
+  .tagline{font-size:1rem;max-width:38em;margin-bottom:12px;color:#333}
+  .tagline em{color:#111}
+  .quick{display:none!important}
+  .label,.list-label,.xp-head .role,.row-lg .desc .stack{color:#555}
+  .label:after{background:#d4d4d4}
+  main p,main li,.xp li,.row .finding,.aside,.row-lg .desc{color:#222}
+  strong,b{color:#111}
+  .aside{border-left-color:#bbb}
+  .row,.xp li,.xp-head,.card,.featured,.gh-item{break-inside:avoid}
+  .row{border-color:#d4d4d4;margin:0;padding:10px 0}
+  .row:hover,.row-lg:hover{background:none;transform:none;border-left-color:transparent}
+  .sub{border-left-color:#d4d4d4}
+  a{color:#111;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.78em;color:#555;word-break:break-all}
+  a[href^="http"]:has(img)::after{content:""}
+  footer{margin-top:18px;padding:10px 0 0;border-top-color:#d4d4d4}
+  .foot-inner{color:#555;font-size:.7rem}
+  figure,.pipe-c{break-inside:avoid}
+  .pipe-c{background:#fff;border-color:#d4d4d4}
+  .reveal,.vr,.hero-in{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}
+}

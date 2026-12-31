@@ -38,24 +38,32 @@ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.s
 /* 11. command palette */
 (function(){
 var items=[
-{t:'About',k:'page',u:'index.html'},
-{t:'Projects',k:'page',u:'projects.html'},
-{t:'Research',k:'page',u:'research.html'},
-{t:'Education',k:'page',u:'education.html'},
-{t:'Coursework',k:'page',u:'course-projects.html'},
-{t:'Terminal mode',k:'page',u:'terminal.html'},
-{t:'Copy email',k:'action'},
-{t:'LinkedIn',k:'link',u:'https://www.linkedin.com/in/sheldon-menezes/'},
-{t:'GitHub',k:'link',u:'https://github.com/BrightShadow0'}];
+{t:'About',k:'page',u:'index.html',w:'home sheldon menezes about mumbai student'},
+{t:'Projects',k:'page',u:'projects.html',w:'work things i build external personal'},
+{t:'LifeFlow',k:'project',u:'lifeflow.html',w:'tasks notes planner calendar workspace productivity'},
+{t:'WINDLAB',k:'project',u:'windlab.html',w:'turbine wind 3d three.js biology noise physics'},
+{t:'Specter Engine',k:'project',u:'specter-engine.html',w:'kiroween game escape room puzzle detective temple'},
+{t:'AI playground',k:'project',u:'ai-playground.html',w:'prompt injection llm security defences'},
+{t:'Injection CTF',k:'project',u:'injection-ctf.html',w:'gemini jailbreak game levels achievements'},
+{t:'Research',k:'page',u:'research.html',w:'papers icdec'},
+{t:'Locating the Break',k:'research',u:'icdec-2026.html',w:'icdec 2026 paper pdf multi-agent attribution hosa'},
+{t:'Reviews',k:'page',u:'reviews.html',w:'advisory work website suggestions'},
+{t:'GODSTOCKSS review',k:'review',u:'godstockss-review.html',w:'website review 14 suggestions design usability'},
+{t:'Education',k:'page',u:'education.html',w:'nmims mpstme acm csi coursework college'},
+{t:'Course projects',k:'page',u:'course-projects.html',w:'coursework physics biology electronics engineering'},
+{t:'Terminal mode',k:'page',u:'terminal.html',w:'command line shell'},
+{t:'Copy email',k:'action',w:'contact mail address clipboard'},
+{t:'LinkedIn',k:'link',u:'https://www.linkedin.com/in/sheldon-menezes/',w:'contact social profile'},
+{t:'GitHub',k:'link',u:'https://github.com/BrightShadow0',w:'contact code repositories profile'}];
 var wrap=document.createElement('div');wrap.className='pk-wrap';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','Command palette');wrap.hidden=true;
 var panel=document.createElement('div');panel.className='pk';
-var inp=document.createElement('input');inp.className='pk-in';inp.placeholder='Jump to...';inp.setAttribute('aria-label','Filter commands');
+var inp=document.createElement('input');inp.className='pk-in';inp.placeholder='Search pages and projects…';inp.setAttribute('aria-label','Filter commands');
 var list=document.createElement('ul');list.className='pk-list';
 panel.appendChild(inp);panel.appendChild(list);wrap.appendChild(panel);document.body.appendChild(wrap);
 var sel=0,vis=[];
 function copyMail(li){function done(){if(li){var t=li.firstChild;t.textContent='Copied!';setTimeout(function(){t.textContent='Copy email'},1200)}}
 try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('turingtestdummy1@gmail.com').then(done,done)}else{done()}}catch(e){done()}}
-function render(){var q=inp.value.trim().toLowerCase();vis=items.filter(function(i){return !q||i.t.toLowerCase().indexOf(q)>-1});
+function render(){var q=inp.value.trim().toLowerCase();vis=items.filter(function(i){return !q||(i.t+' '+(i.w||'')).toLowerCase().indexOf(q)>-1});
 list.innerHTML='';if(sel>=vis.length)sel=Math.max(0,vis.length-1);
 if(!vis.length){var n=document.createElement('li');n.className='pk-none';n.textContent='No matches';list.appendChild(n);return}
 vis.forEach(function(it,idx){var li=document.createElement('li');var name=document.createElement('span');name.textContent=it.t;var kind=document.createElement('span');kind.className='pk-kind';kind.textContent=it.k;
@@ -81,7 +89,7 @@ document.querySelectorAll('.pk-hint').forEach(function(b){b.addEventListener('cl
 (function(){var box=document.getElementById('gh-list');if(!box)return;var sec=document.getElementById('gh');
 function rel(iso){var d=(Date.now()-new Date(iso).getTime())/864e5;return d<1?'today':d<2?'1d ago':d<31?Math.floor(d)+'d ago':Math.floor(d/30)+'mo ago'}
 function eligible(repos){return repos.filter(function(r){var n=(r.name||'').toLowerCase();return n!=='brightshadow0'&&n!=='portfolio'&&n!=='orthocad'})}
-function render(repos){box.innerHTML='';eligible(repos).forEach(function(r){
+function render(repos){box.innerHTML='';box.removeAttribute('aria-busy');eligible(repos).forEach(function(r){
 var a=document.createElement('a');a.className='gh-item';a.href=r.html_url;a.target='_blank';a.rel='noopener noreferrer';
 var left=document.createElement('span');var nm=document.createElement('span');nm.className='gh-name';nm.textContent=r.name;
 var ds=document.createElement('span');ds.className='gh-desc';ds.textContent=r.description||'';
